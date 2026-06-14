@@ -1,10 +1,10 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import Home from './views/Home.vue'
-import Library from './views/Library.vue'
-import Favorites from './views/Favorites.vue'
-import Mistakes from './views/Mistakes.vue'
-import History from './views/History.vue'
-import Game from './views/Game.vue'
+import Home from '../views/Home.vue'
+import Library from '../views/Library.vue'
+import Favorites from '../views/Favorites.vue'
+import Mistakes from '../views/Mistakes.vue'
+import History from '../views/History.vue'
+import Game from '../views/Game.vue'
 
 const routes = [
   { path: '/', component: Home },

@@ -49,7 +49,16 @@ function run(sql, params = []) {
 }
 
 function getRandomIdiom() {
-  return query('SELECT * FROM idioms ORDER BY RANDOM() LIMIT 1').then(rows => rows[0]);
+  return query(`
+    SELECT i.* 
+    FROM idioms i
+    WHERE EXISTS (
+      SELECT 1 FROM idioms i2 
+      WHERE i2.first_char = i.last_char
+    )
+    ORDER BY RANDOM() 
+    LIMIT 1
+  `).then(rows => rows[0]);
 }
 
 function getIdiomByFirstChar(char, excludeIds = [], usePinyin = false) {

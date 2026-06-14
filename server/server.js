@@ -28,6 +28,47 @@ function getDB() {
   return db;
 }
 
+async function ensureGuessTables() {
+  const database = getDB();
+  const runAsync = (sql, params = []) => new Promise((resolve, reject) => {
+    database.run(sql, params, function(err) {
+      if (err) reject(err);
+      else resolve({ lastID: this.lastID, changes: this.changes });
+    });
+  });
+
+  await runAsync(`CREATE TABLE IF NOT EXISTS guess_history (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    score INTEGER NOT NULL DEFAULT 0,
+    correct_count INTEGER NOT NULL DEFAULT 0,
+    total_rounds INTEGER NOT NULL DEFAULT 0,
+    difficulty TEXT NOT NULL DEFAULT 'normal',
+    duration INTEGER,
+    wrong_idioms TEXT,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+  )`);
+
+  await runAsync(`CREATE TABLE IF NOT EXISTS guess_stats (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    key TEXT UNIQUE NOT NULL,
+    value TEXT NOT NULL
+  )`);
+
+  const defaultGuessStats = [
+    { key: 'guess_total_games', value: '0' },
+    { key: 'guess_total_correct', value: '0' },
+    { key: 'guess_max_score', value: '0' },
+    { key: 'guess_max_streak', value: '0' }
+  ];
+
+  for (const stat of defaultGuessStats) {
+    await runAsync(
+      `INSERT OR IGNORE INTO guess_stats (key, value) VALUES (?, ?)`,
+      [stat.key, stat.value]
+    );
+  }
+}
+
 function query(sql, params = []) {
   return new Promise((resolve, reject) => {
     const database = getDB();
@@ -530,6 +571,294 @@ app.get('/api/stats', async (req, res) => {
   }
 });
 
-app.listen(PORT, () => {
+function getRandomIdiomForGuess() {
+  return query(`
+    SELECT * FROM idioms 
+    WHERE LENGTH(idiom) = 4 
+    ORDER BY RANDOM() 
+    LIMIT 1
+  `).then(rows => rows[0]);
+}
+
+function getRandomDistractorChars(count, excludeIdiom) {
+  const excludeChars = excludeIdiom.split('');
+  const placeholders = excludeChars.map(() => '?').join(',');
+  return query(`
+    SELECT char FROM (
+      SELECT DISTINCT SUBSTR(idiom, 1, 1) as char FROM idioms
+      WHERE SUBSTR(idiom, 1, 1) NOT IN (${placeholders})
+      UNION
+      SELECT DISTINCT SUBSTR(idiom, 2, 1) as char FROM idioms
+      WHERE SUBSTR(idiom, 2, 1) NOT IN (${placeholders})
+      UNION
+      SELECT DISTINCT SUBSTR(idiom, 3, 1) as char FROM idioms
+      WHERE SUBSTR(idiom, 3, 1) NOT IN (${placeholders})
+      UNION
+      SELECT DISTINCT SUBSTR(idiom, 4, 1) as char FROM idioms
+      WHERE SUBSTR(idiom, 4, 1) NOT IN (${placeholders})
+    )
+    ORDER BY RANDOM()
+    LIMIT ?
+  `, [...excludeChars, ...excludeChars, ...excludeChars, ...excludeChars, count])
+    .then(rows => rows.map(r => r.char));
+}
+
+function shuffleArray(array) {
+  const arr = [...array];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+app.get('/api/guess/question', async (req, res) => {
+  try {
+    const { difficulty = 'normal' } = req.query;
+    
+    const idiom = await getRandomIdiomForGuess();
+    if (!idiom) {
+      res.status(404).json({ success: false, error: '没有可用的成语' });
+      return;
+    }
+
+    let distractorCount;
+    switch (difficulty) {
+      case 'easy': distractorCount = 6; break;
+      case 'hard': distractorCount = 14; break;
+      case 'normal':
+      default: distractorCount = 10; break;
+    }
+
+    const distractors = await getRandomDistractorChars(distractorCount, idiom.idiom);
+    
+    const answerChars = idiom.idiom.split('');
+    const allChars = shuffleArray([...answerChars, ...distractors]);
+
+    const charList = allChars.map((char, index) => ({
+      id: index,
+      char,
+      selected: false
+    }));
+
+    const validIdioms = await query(
+      `SELECT id, idiom, pinyin, explanation, source FROM idioms WHERE LENGTH(idiom) = ? AND id != ?`,
+      [idiom.idiom.length, idiom.id]
+    );
+    
+    const charPool = new Set(allChars);
+    const alternativeAnswers = validIdioms.filter(item => {
+      const chars = item.idiom.split('');
+      return chars.every(c => charPool.has(c));
+    }).map(item => item.idiom);
+
+    res.json({
+      success: true,
+      data: {
+        idiomId: idiom.id,
+        pinyin: idiom.pinyin,
+        explanation: idiom.explanation,
+        source: idiom.source,
+        charList,
+        answerLength: idiom.idiom.length,
+        alternativeAnswers
+      }
+    });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+app.post('/api/guess/verify', async (req, res) => {
+  try {
+    const { idiomId, userAnswer, charPool } = req.body;
+    
+    if (!idiomId || !userAnswer) {
+      res.json({ success: false, error: '参数不完整' });
+      return;
+    }
+
+    const idioms = await query('SELECT * FROM idioms WHERE id = ?', [idiomId]);
+    if (idioms.length === 0) {
+      res.json({ success: false, error: '成语不存在' });
+      return;
+    }
+
+    const idiom = idioms[0];
+    const isCorrect = userAnswer === idiom.idiom;
+
+    let alternativeMatch = null;
+    if (!isCorrect && charPool && charPool.length > 0) {
+      const allValidIdioms = await query(
+        `SELECT * FROM idioms WHERE LENGTH(idiom) = ? AND id != ?`,
+        [userAnswer.length, idiomId]
+      );
+      const poolSet = new Set(charPool);
+      alternativeMatch = allValidIdioms.find(item => {
+        if (item.idiom !== userAnswer) return false;
+        const chars = item.idiom.split('');
+        return chars.every(c => poolSet.has(c));
+      });
+    }
+
+    const matchedIdiom = isCorrect ? idiom : alternativeMatch;
+
+    res.json({
+      success: true,
+      data: {
+        correct: isCorrect || !!alternativeMatch,
+        isPrimary: isCorrect,
+        answer: idiom.idiom,
+        pinyin: idiom.pinyin,
+        explanation: idiom.explanation,
+        source: idiom.source,
+        alternativeMatch: alternativeMatch ? {
+          idiom: alternativeMatch.idiom,
+          pinyin: alternativeMatch.pinyin,
+          explanation: alternativeMatch.explanation,
+          source: alternativeMatch.source
+        } : null
+      }
+    });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+app.get('/api/guess/hint', async (req, res) => {
+  try {
+    const { idiomId, type = 'first', revealedPositions = '' } = req.query;
+    
+    const idioms = await query('SELECT * FROM idioms WHERE id = ?', [idiomId]);
+    if (idioms.length === 0) {
+      res.json({ success: false, error: '成语不存在' });
+      return;
+    }
+
+    const idiom = idioms[0];
+    let hint = '';
+    let revealed = revealedPositions ? revealedPositions.split(',').map(Number) : [];
+    
+    switch (type) {
+      case 'pinyin':
+        hint = idiom.pinyin;
+        break;
+      case 'position': {
+        const availablePositions = [];
+        for (let i = 0; i < idiom.idiom.length; i++) {
+          if (!revealed.includes(i)) availablePositions.push(i);
+        }
+        if (availablePositions.length > 0) {
+          const pos = availablePositions[Math.floor(Math.random() * availablePositions.length)];
+          hint = `第${pos + 1}个字是「${idiom.idiom[pos]}」`;
+          revealed.push(pos);
+        } else {
+          hint = idiom.pinyin;
+        }
+        break;
+      }
+      case 'first':
+      default:
+        hint = `首字：${idiom.idiom[0]}`;
+        revealed.push(0);
+        break;
+    }
+
+    res.json({
+      success: true,
+      data: {
+        hint,
+        revealedPositions: revealed,
+        idiom: idiom.idiom,
+        pinyin: idiom.pinyin,
+        explanation: idiom.explanation
+      }
+    });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+app.post('/api/guess/result', async (req, res) => {
+  try {
+    const { score, correctCount, totalRounds, difficulty, duration, wrongIdioms } = req.body;
+    
+    await run(`INSERT INTO guess_history 
+      (score, correct_count, total_rounds, difficulty, duration, wrong_idioms) 
+      VALUES (?, ?, ?, ?, ?, ?)`,
+      [score, correctCount, totalRounds, difficulty, duration, JSON.stringify(wrongIdioms || [])]);
+
+    await run(`UPDATE guess_stats SET value = CAST(value AS INTEGER) + 1 WHERE key = 'guess_total_games'`);
+    await run(`UPDATE guess_stats SET value = CAST(value AS INTEGER) + ? WHERE key = 'guess_total_correct'`, [correctCount]);
+    
+    const maxScore = await query(`SELECT value FROM guess_stats WHERE key = 'guess_max_score'`);
+    if (score > parseInt(maxScore[0].value)) {
+      await run(`UPDATE guess_stats SET value = ? WHERE key = 'guess_max_score'`, [score.toString()]);
+    }
+    
+    const maxStreak = await query(`SELECT value FROM guess_stats WHERE key = 'guess_max_streak'`);
+    const bodyMaxStreak = req.body.maxStreak || 0;
+    if (bodyMaxStreak > parseInt(maxStreak[0].value)) {
+      await run(`UPDATE guess_stats SET value = ? WHERE key = 'guess_max_streak'`, [bodyMaxStreak.toString()]);
+    }
+
+    if (wrongIdioms && wrongIdioms.length > 0) {
+      for (const w of wrongIdioms) {
+        await run('INSERT INTO mistakes (idiom, expected_char) VALUES (?, ?)',
+          [w.idiom || '', w.expectedChar || '']);
+      }
+    }
+
+    res.json({ success: true });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+app.get('/api/guess/stats', async (req, res) => {
+  try {
+    const stats = await query('SELECT key, value FROM guess_stats');
+    const statsObj = {};
+    stats.forEach(s => {
+      statsObj[s.key] = s.value;
+    });
+    
+    const recentHistory = await query(
+      'SELECT * FROM guess_history ORDER BY created_at DESC LIMIT 5'
+    );
+    
+    res.json({ success: true, data: { stats: statsObj, recentHistory } });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+app.get('/api/guess/history', async (req, res) => {
+  try {
+    const { page = 1, limit = 10 } = req.query;
+    const offset = (page - 1) * limit;
+    
+    const [history, countResult] = await Promise.all([
+      query('SELECT * FROM guess_history ORDER BY created_at DESC LIMIT ? OFFSET ?',
+        [parseInt(limit), offset]),
+      query('SELECT COUNT(*) as total FROM guess_history')
+    ]);
+    
+    res.json({
+      success: true,
+      data: history,
+      pagination: {
+        page: parseInt(page),
+        limit: parseInt(limit),
+        total: countResult[0].total
+      }
+    });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+app.listen(PORT, async () => {
+  await ensureGuessTables();
   console.log(`服务器运行在 http://localhost:${PORT}`);
 });

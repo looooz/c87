@@ -88,3 +88,27 @@ export function addHistory(mode, result, chainLength, usedIdioms, duration) {
 export function getStats() {
   return api.get('/stats')
 }
+
+export function getGuessQuestion(difficulty = 'normal') {
+  return api.get('/guess/question', { params: { difficulty } })
+}
+
+export function verifyGuessAnswer(idiomId, userAnswer) {
+  return api.post('/guess/verify', { idiomId, userAnswer })
+}
+
+export function getGuessHint(idiomId, type = 'first') {
+  return api.get('/guess/hint', { params: { idiomId, type } })
+}
+
+export function saveGuessResult(score, correctCount, totalRounds, difficulty, duration, wrongIdioms, maxStreak) {
+  return api.post('/guess/result', { score, correctCount, totalRounds, difficulty, duration, wrongIdioms, maxStreak })
+}
+
+export function getGuessStats() {
+  return api.get('/guess/stats')
+}
+
+export function getGuessHistory(page = 1, limit = 10) {
+  return api.get('/guess/history', { params: { page, limit } })
+}

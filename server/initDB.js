@@ -55,6 +55,23 @@ db.serialize(() => {
     value TEXT NOT NULL
   )`);
 
+  db.run(`CREATE TABLE IF NOT EXISTS guess_history (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    score INTEGER NOT NULL DEFAULT 0,
+    correct_count INTEGER NOT NULL DEFAULT 0,
+    total_rounds INTEGER NOT NULL DEFAULT 0,
+    difficulty TEXT NOT NULL DEFAULT 'normal',
+    duration INTEGER,
+    wrong_idioms TEXT,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+  )`);
+
+  db.run(`CREATE TABLE IF NOT EXISTS guess_stats (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    key TEXT UNIQUE NOT NULL,
+    value TEXT NOT NULL
+  )`);
+
   const idiomsData = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'idioms.json'), 'utf8'));
 
   const stmt = db.prepare(`INSERT INTO idioms 
@@ -100,6 +117,19 @@ db.serialize(() => {
     statsStmt.run(stat.key, stat.value);
   });
   statsStmt.finalize();
+
+  const initGuessStats = [
+    { key: 'guess_total_games', value: '0' },
+    { key: 'guess_total_correct', value: '0' },
+    { key: 'guess_max_score', value: '0' },
+    { key: 'guess_max_streak', value: '0' }
+  ];
+
+  const guessStatsStmt = db.prepare('INSERT INTO guess_stats (key, value) VALUES (?, ?)');
+  initGuessStats.forEach(stat => {
+    guessStatsStmt.run(stat.key, stat.value);
+  });
+  guessStatsStmt.finalize();
 
   console.log(`成功导入 ${count} 个成语`);
 });

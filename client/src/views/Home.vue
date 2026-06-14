@@ -23,10 +23,34 @@
         <p>每轮30秒倒计时，考验你的成语储备和反应速度！</p>
         <span class="mode-tag">紧张刺激</span>
       </router-link>
+
+      <router-link to="/guess" class="mode-card guess">
+        <div class="mode-icon">🧩</div>
+        <h2>猜成语</h2>
+        <p>根据释义猜成语，从打乱的字库中选出正确的字组成成语。</p>
+        <span class="mode-tag">益智趣味</span>
+      </router-link>
     </div>
 
-    <div class="stats-section" v-if="stats">
-      <h3 class="stats-title">📊 游戏统计</h3>
+    <div class="stats-tabs">
+      <button 
+        class="tab-btn" 
+        :class="{ active: activeTab === 'chain' }"
+        @click="activeTab = 'chain'"
+      >
+        🎮 接龙统计
+      </button>
+      <button 
+        class="tab-btn" 
+        :class="{ active: activeTab === 'guess' }"
+        @click="activeTab = 'guess'"
+      >
+        🧩 猜成语统计
+      </button>
+    </div>
+
+    <div class="stats-section" v-if="activeTab === 'chain' && stats">
+      <h3 class="stats-title">📊 接龙游戏统计</h3>
       <div class="stats-grid">
         <div class="stat-item">
           <div class="stat-value">{{ stats.total_games || 0 }}</div>
@@ -46,14 +70,63 @@
         </div>
       </div>
     </div>
+
+    <div class="stats-section" v-if="activeTab === 'guess' && guessStats">
+      <h3 class="stats-title">📊 猜成语统计</h3>
+      <div class="stats-grid">
+        <div class="stat-item guess">
+          <div class="stat-value">{{ guessStats.stats.guess_total_games || 0 }}</div>
+          <div class="stat-label">总对局数</div>
+        </div>
+        <div class="stat-item guess">
+          <div class="stat-value">{{ guessStats.stats.guess_total_correct || 0 }}</div>
+          <div class="stat-label">答对总数</div>
+        </div>
+        <div class="stat-item guess">
+          <div class="stat-value">{{ guessStats.stats.guess_max_score || 0 }}</div>
+          <div class="stat-label">最高得分</div>
+        </div>
+        <div class="stat-item guess">
+          <div class="stat-value">{{ guessStats.stats.guess_max_streak || 0 }}</div>
+          <div class="stat-label">最高连胜</div>
+        </div>
+      </div>
+      
+      <div v-if="guessStats.recentHistory && guessStats.recentHistory.length > 0" class="recent-section">
+        <h4 class="recent-title">🕐 最近记录</h4>
+        <div class="recent-list">
+          <div 
+            v-for="(record, index) in guessStats.recentHistory" 
+            :key="index"
+            class="recent-item"
+          >
+            <div class="recent-left">
+              <span class="recent-score">{{ record.score }}分</span>
+              <span class="recent-detail">
+                {{ record.correct_count }}/{{ record.total_rounds }}题
+                · {{ getDifficultyLabel(record.difficulty) }}
+              </span>
+            </div>
+            <div class="recent-right">
+              <span class="recent-time">{{ formatDate(record.created_at) }}</span>
+            </div>
+          </div>
+        </div>
+        <router-link to="/guess-history" class="view-more">
+          查看全部记录 →
+        </router-link>
+      </div>
+    </div>
   </div>
 </template>
 
 <script setup>
 import { ref, onMounted, computed } from 'vue'
-import { getStats } from '../api'
+import { getStats, getGuessStats } from '../api'
 
 const stats = ref(null)
+const guessStats = ref(null)
+const activeTab = ref('chain')
 
 const heroChars = computed(() => {
   const chars = ['龙', '飞', '凤', '舞', '文', '学', '才', '艺']
@@ -69,13 +142,42 @@ const heroChars = computed(() => {
   }))
 })
 
-onMounted(async () => {
+function getDifficultyLabel(difficulty) {
+  const map = { easy: '简单', normal: '普通', hard: '困难' }
+  return map[difficulty] || '普通'
+}
+
+function formatDate(dateStr) {
+  const date = new Date(dateStr)
+  const now = new Date()
+  const diff = now - date
+  const minutes = Math.floor(diff / 60000)
+  const hours = Math.floor(diff / 3600000)
+  const days = Math.floor(diff / 86400000)
+  
+  if (minutes < 1) return '刚刚'
+  if (minutes < 60) return `${minutes}分钟前`
+  if (hours < 24) return `${hours}小时前`
+  if (days < 7) return `${days}天前`
+  
+  return `${date.getMonth() + 1}月${date.getDate()}日`
+}
+
+async function loadAllStats() {
   try {
-    const res = await getStats()
-    if (res.success) stats.value = res.data
+    const [chainRes, guessRes] = await Promise.all([
+      getStats(),
+      getGuessStats()
+    ])
+    if (chainRes.success) stats.value = chainRes.data
+    if (guessRes.success) guessStats.value = guessRes.data
   } catch (e) {
     console.error('获取统计失败:', e)
   }
+}
+
+onMounted(() => {
+  loadAllStats()
 })
 </script>
 
@@ -180,6 +282,10 @@ onMounted(async () => {
   background: linear-gradient(90deg, #eb3349, #f45c43);
 }
 
+.mode-card.guess::before {
+  background: linear-gradient(90deg, #11998e, #38ef7d);
+}
+
 .mode-card:hover {
   transform: translateY(-8px);
   box-shadow: 0 20px 60px rgba(118, 75, 162, 0.25);
@@ -191,6 +297,10 @@ onMounted(async () => {
 
 .mode-card.timed:hover {
   border-color: #eb3349;
+}
+
+.mode-card.guess:hover {
+  border-color: #11998e;
 }
 
 .mode-icon {
@@ -226,6 +336,11 @@ onMounted(async () => {
 .mode-card.timed .mode-tag {
   background: linear-gradient(135deg, rgba(235, 51, 73, 0.15), rgba(244, 92, 67, 0.15));
   color: #eb3349;
+}
+
+.mode-card.guess .mode-tag {
+  background: linear-gradient(135deg, rgba(17, 153, 142, 0.15), rgba(56, 239, 125, 0.15));
+  color: #11998e;
 }
 
 .stats-section {
@@ -271,5 +386,127 @@ onMounted(async () => {
   color: #888;
   font-size: 0.9rem;
   margin-top: 0.3rem;
+}
+
+.stats-tabs {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  justify-content: center;
+}
+
+.tab-btn {
+  padding: 0.75rem 2rem;
+  border: 2px solid transparent;
+  background: white;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #666;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.tab-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.tab-btn.active {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.stat-item.guess .stat-value {
+  background: linear-gradient(135deg, #11998e, #38ef7d);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.recent-section {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px dashed #e5e7eb;
+}
+
+.recent-title {
+  color: #333;
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.recent-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.recent-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background: linear-gradient(135deg, rgba(17, 153, 142, 0.05), rgba(56, 239, 125, 0.05));
+  border-radius: 12px;
+  transition: all 0.3s;
+}
+
+.recent-item:hover {
+  transform: translateX(4px);
+  box-shadow: 0 4px 15px rgba(17, 153, 142, 0.15);
+}
+
+.recent-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.recent-score {
+  font-size: 1.2rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #11998e, #38ef7d);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.recent-detail {
+  font-size: 0.85rem;
+  color: #888;
+}
+
+.recent-time {
+  font-size: 0.85rem;
+  color: #999;
+}
+
+.view-more {
+  display: block;
+  text-align: center;
+  margin-top: 1rem;
+  color: #11998e;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.3s;
+}
+
+.view-more:hover {
+  color: #0e8377;
+  transform: translateX(4px);
+}
+
+@media (max-width: 600px) {
+  .stats-tabs {
+    flex-direction: column;
+  }
+  
+  .tab-btn {
+    width: 100%;
+  }
 }
 </style>

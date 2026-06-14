@@ -5,6 +5,8 @@ import Favorites from '../views/Favorites.vue'
 import Mistakes from '../views/Mistakes.vue'
 import History from '../views/History.vue'
 import Game from '../views/Game.vue'
+import GuessIdiom from '../views/GuessIdiom.vue'
+import GuessHistory from '../views/GuessHistory.vue'
 
 const routes = [
   { path: '/', component: Home },
@@ -12,7 +14,9 @@ const routes = [
   { path: '/favorites', component: Favorites },
   { path: '/mistakes', component: Mistakes },
   { path: '/history', component: History },
-  { path: '/game/:mode', component: Game, props: true }
+  { path: '/game/:mode', component: Game, props: true },
+  { path: '/guess', component: GuessIdiom },
+  { path: '/guess-history', component: GuessHistory }
 ]
 
 const router = createRouter({

@@ -7,7 +7,8 @@
         <router-link to="/library">成语库</router-link>
         <router-link to="/favorites">我的收藏</router-link>
         <router-link to="/mistakes">错题本</router-link>
-        <router-link to="/history">历史记录</router-link>
+        <router-link to="/history">接龙记录</router-link>
+        <router-link to="/guess-history">猜成语记录</router-link>
       </nav>
     </header>
     <main class="main">

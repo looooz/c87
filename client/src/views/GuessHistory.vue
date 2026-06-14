@@ -6,10 +6,30 @@
         <h1 class="page-title">📜 猜成语记录</h1>
       </div>
       <div class="header-right">
-        <router-link to="/guess" class="btn btn-primary">
+        <router-link 
+          :to="activeTab === 'text' ? '/guess' : '/guess-image'" 
+          class="btn btn-primary"
+        >
           🎮 再玩一局
         </router-link>
       </div>
+    </div>
+
+    <div class="tabs">
+      <button 
+        class="tab-btn" 
+        :class="{ active: activeTab === 'text' }"
+        @click="switchTab('text')"
+      >
+        🧩 普通猜成语
+      </button>
+      <button 
+        class="tab-btn" 
+        :class="{ active: activeTab === 'image' }"
+        @click="switchTab('image')"
+      >
+        🖼️ 看图猜成语
+      </button>
     </div>
 
     <div v-if="loading" class="loading-wrap">
@@ -29,19 +49,19 @@
     <div v-else class="history-content">
       <div class="stats-summary">
         <div class="summary-card">
-          <div class="summary-value">{{ guessStats?.stats?.guess_total_games || 0 }}</div>
+          <div class="summary-value">{{ getStat('total_games') }}</div>
           <div class="summary-label">总对局数</div>
         </div>
         <div class="summary-card">
-          <div class="summary-value">{{ guessStats?.stats?.guess_total_correct || 0 }}</div>
+          <div class="summary-value">{{ getStat('total_correct') }}</div>
           <div class="summary-label">答对总数</div>
         </div>
         <div class="summary-card highlight">
-          <div class="summary-value">{{ guessStats?.stats?.guess_max_score || 0 }}</div>
+          <div class="summary-value">{{ getStat('max_score') }}</div>
           <div class="summary-label">最高得分</div>
         </div>
         <div class="summary-card">
-          <div class="summary-value">{{ guessStats?.stats?.guess_max_streak || 0 }}</div>
+          <div class="summary-value">{{ getStat('max_streak') }}</div>
           <div class="summary-label">最高连胜</div>
         </div>
       </div>
@@ -115,7 +135,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { getGuessHistory, getGuessStats } from '../api'
 
@@ -124,6 +144,20 @@ const router = useRouter()
 const loading = ref(true)
 const historyData = ref(null)
 const guessStats = ref(null)
+const activeTab = ref('text')
+
+const prefix = computed(() => activeTab.value === 'image' ? 'guess_image_' : 'guess_')
+
+function getStat(key) {
+  const fullKey = prefix.value + key
+  return guessStats.value?.stats?.[fullKey] || 0
+}
+
+function switchTab(tab) {
+  activeTab.value = tab
+  loadPage(1)
+  loadStats()
+}
 
 function getDifficultyLabel(difficulty) {
   const map = { easy: '简单', normal: '普通', hard: '困难' }
@@ -159,7 +193,7 @@ function formatWrongIdioms(wrongIdioms) {
 async function loadPage(page = 1) {
   loading.value = true
   try {
-    const res = await getGuessHistory(page, 10)
+    const res = await getGuessHistory(page, 10, activeTab.value)
     if (res.success) {
       historyData.value = res
     }
@@ -172,7 +206,7 @@ async function loadPage(page = 1) {
 
 async function loadStats() {
   try {
-    const res = await getGuessStats()
+    const res = await getGuessStats(activeTab.value)
     if (res.success) {
       guessStats.value = res.data
     }
@@ -195,6 +229,57 @@ onMounted(() => {
 .guess-history-page {
   max-width: 800px;
   margin: 0 auto;
+}
+
+.tabs {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 0.875rem 1.25rem;
+  border: 2px solid #e5e7eb;
+  background: #f9fafb;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #6b7280;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.tab-btn:hover {
+  transform: translateY(-2px);
+  border-color: #d1d5db;
+  background: #f3f4f6;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.tab-btn.active {
+  background: linear-gradient(135deg, #11998e, #38ef7d);
+  border-color: transparent;
+  color: white;
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 8px 24px rgba(17,153,142,0.35);
+}
+
+.tab-btn.active::after {
+  content: '✓';
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.1rem;
+  animation: checkIn 0.4s ease-out;
+}
+
+@keyframes checkIn {
+  from { opacity: 0; transform: translateY(-50%) scale(0.5); }
+  to { opacity: 1; transform: translateY(-50%) scale(1); }
 }
 
 .page-header {

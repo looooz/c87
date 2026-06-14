@@ -78,6 +78,10 @@
             {{ emoji }}
           </span>
         </div>
+        <div v-if="hintText && !showResult" class="hint-text">
+          <span class="hint-icon">💡</span>
+          {{ hintText }}
+        </div>
         <div v-if="showResult" class="emoji-desc">
           <span class="desc-icon">💡</span>
           {{ questionData?.imageDesc }}
@@ -132,6 +136,9 @@
       </div>
 
       <div class="action-row">
+        <button class="btn btn-hint" @click="useHint" :disabled="hintsLeft <= 0 || showResult || autoSubmitting">
+          💡 提示 ({{ hintsLeft }})
+        </button>
         <button class="btn btn-clear" @click="clearAnswer" :disabled="showResult || autoSubmitting || selectedCount === 0">
           🔄 清空
         </button>
@@ -158,7 +165,7 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import { useRouter } from 'vue-router'
-import { getGuessImageQuestion, verifyGuessImageAnswer, saveGuessImageResult } from '../api'
+import { getGuessImageQuestion, verifyGuessImageAnswer, saveGuessImageResult, getGuessImageHint } from '../api'
 
 const router = useRouter()
 
@@ -170,6 +177,8 @@ const answerSlots = ref([])
 const answerLength = ref(4)
 const showResult = ref(false)
 const isCorrect = ref(false)
+const hintsLeft = ref(3)
+const hintText = ref('')
 const score = ref(0)
 const currentLevel = ref(1)
 const totalRounds = ref(10)
@@ -218,6 +227,7 @@ async function loadQuestion(reset = false) {
   showResult.value = false
   isCorrect.value = false
   autoSubmitting.value = false
+  hintText.value = ''
   
   try {
     const res = await getGuessImageQuestion(difficulty.value, reset)
@@ -231,6 +241,21 @@ async function loadQuestion(reset = false) {
     console.error('加载题目失败:', e)
   } finally {
     loading.value = false
+  }
+}
+
+async function useHint() {
+  if (hintsLeft.value <= 0 || showResult.value || autoSubmitting.value) return
+
+  try {
+    const hintType = hintsLeft.value > 2 ? 'first' : hintsLeft.value > 1 ? 'pinyin' : 'desc'
+    const res = await getGuessImageHint(questionData.value.idiomId, hintType)
+    if (res.success) {
+      hintsLeft.value--
+      hintText.value = res.data.hint
+    }
+  } catch (e) {
+    console.error('获取提示失败:', e)
   }
 }
 
@@ -277,7 +302,7 @@ async function autoSubmit() {
         
         setTimeout(() => {
           nextQuestion()
-        }, 1200)
+        }, 2500)
       } else {
         currentStreak.value = 0
         wrongIdioms.value.push({
@@ -411,6 +436,8 @@ function restartGame() {
   correctCount.value = 0
   currentStreak.value = 0
   maxStreak.value = 0
+  hintsLeft.value = 3
+  hintText.value = ''
   wrongIdioms.value = []
   gameOver.value = false
   startTime.value = Date.now()
@@ -849,6 +876,16 @@ onUnmounted(() => {
   cursor: not-allowed;
 }
 
+.btn-hint {
+  background: linear-gradient(135deg, #f093fb, #f5576c);
+  color: white;
+}
+
+.btn-hint:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(245, 87, 108, 0.4);
+}
+
 .btn-clear {
   background: #f3f4f6;
   color: #666;
@@ -856,6 +893,24 @@ onUnmounted(() => {
 
 .btn-clear:hover:not(:disabled) {
   background: #e5e7eb;
+}
+
+.hint-text {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+  color: white;
+  font-size: 0.95rem;
+  animation: fadeIn 0.3s ease-out;
+  position: relative;
+  z-index: 1;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.hint-icon {
+  margin-right: 0.3rem;
 }
 
 .btn-submit {

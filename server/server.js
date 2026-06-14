@@ -45,8 +45,15 @@ async function ensureGuessTables() {
     difficulty TEXT NOT NULL DEFAULT 'normal',
     duration INTEGER,
     wrong_idioms TEXT,
+    game_type TEXT NOT NULL DEFAULT 'text',
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP
   )`);
+
+  const tableInfo = await query(`PRAGMA table_info(guess_history)`);
+  const hasGameType = tableInfo.some(col => col.name === 'game_type');
+  if (!hasGameType) {
+    await run(`ALTER TABLE guess_history ADD COLUMN game_type TEXT NOT NULL DEFAULT 'text'`);
+  }
 
   await runAsync(`CREATE TABLE IF NOT EXISTS guess_stats (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -58,7 +65,11 @@ async function ensureGuessTables() {
     { key: 'guess_total_games', value: '0' },
     { key: 'guess_total_correct', value: '0' },
     { key: 'guess_max_score', value: '0' },
-    { key: 'guess_max_streak', value: '0' }
+    { key: 'guess_max_streak', value: '0' },
+    { key: 'guess_image_total_games', value: '0' },
+    { key: 'guess_image_total_correct', value: '0' },
+    { key: 'guess_image_max_score', value: '0' },
+    { key: 'guess_image_max_streak', value: '0' }
   ];
 
   for (const stat of defaultGuessStats) {
@@ -784,9 +795,9 @@ app.post('/api/guess/result', async (req, res) => {
     const { score, correctCount, totalRounds, difficulty, duration, wrongIdioms } = req.body;
     
     await run(`INSERT INTO guess_history 
-      (score, correct_count, total_rounds, difficulty, duration, wrong_idioms) 
-      VALUES (?, ?, ?, ?, ?, ?)`,
-      [score, correctCount, totalRounds, difficulty, duration, JSON.stringify(wrongIdioms || [])]);
+      (score, correct_count, total_rounds, difficulty, duration, wrong_idioms, game_type) 
+      VALUES (?, ?, ?, ?, ?, ?, ?)`,
+      [score, correctCount, totalRounds, difficulty, duration, JSON.stringify(wrongIdioms || []), 'text']);
 
     await run(`UPDATE guess_stats SET value = CAST(value AS INTEGER) + 1 WHERE key = 'guess_total_games'`);
     await run(`UPDATE guess_stats SET value = CAST(value AS INTEGER) + ? WHERE key = 'guess_total_correct'`, [correctCount]);
@@ -817,15 +828,26 @@ app.post('/api/guess/result', async (req, res) => {
 
 app.get('/api/guess/stats', async (req, res) => {
   try {
+    const { game_type = 'all' } = req.query;
     const stats = await query('SELECT key, value FROM guess_stats');
     const statsObj = {};
     stats.forEach(s => {
       statsObj[s.key] = s.value;
     });
     
-    const recentHistory = await query(
-      'SELECT * FROM guess_history ORDER BY created_at DESC LIMIT 5'
-    );
+    let historySql = 'SELECT * FROM guess_history';
+    let countSql = 'SELECT COUNT(*) as total FROM guess_history';
+    let params = [];
+    
+    if (game_type !== 'all') {
+      historySql += ' WHERE game_type = ?';
+      countSql += ' WHERE game_type = ?';
+      params = [game_type];
+    }
+    
+    historySql += ' ORDER BY created_at DESC LIMIT 5';
+    
+    const recentHistory = await query(historySql, params);
     
     res.json({ success: true, data: { stats: statsObj, recentHistory } });
   } catch (err) {
@@ -835,13 +857,27 @@ app.get('/api/guess/stats', async (req, res) => {
 
 app.get('/api/guess/history', async (req, res) => {
   try {
-    const { page = 1, limit = 10 } = req.query;
+    const { page = 1, limit = 10, game_type = 'all' } = req.query;
     const offset = (page - 1) * limit;
     
+    let historySql = 'SELECT * FROM guess_history';
+    let countSql = 'SELECT COUNT(*) as total FROM guess_history';
+    let params = [];
+    let countParams = [];
+    
+    if (game_type !== 'all') {
+      historySql += ' WHERE game_type = ?';
+      countSql += ' WHERE game_type = ?';
+      params = [game_type];
+      countParams = [game_type];
+    }
+    
+    historySql += ' ORDER BY created_at DESC LIMIT ? OFFSET ?';
+    params.push(parseInt(limit), offset);
+    
     const [history, countResult] = await Promise.all([
-      query('SELECT * FROM guess_history ORDER BY created_at DESC LIMIT ? OFFSET ?',
-        [parseInt(limit), offset]),
-      query('SELECT COUNT(*) as total FROM guess_history')
+      query(historySql, params),
+      query(countSql, countParams)
     ]);
     
     res.json({
@@ -979,9 +1015,63 @@ app.post('/api/guess-image/verify', async (req, res) => {
   }
 });
 
+app.get('/api/guess-image/hint', async (req, res) => {
+  try {
+    const { idiomId, type = 'first' } = req.query;
+    
+    const idiom = imageIdiomsData.find(i => i.idiom === idiomId);
+    if (!idiom) {
+      res.status(404).json({ success: false, error: '成语不存在' });
+      return;
+    }
+    
+    let hint = '';
+    if (type === 'first') {
+      hint = `首字是「${idiom.idiom[0]}」`;
+    } else if (type === 'pinyin') {
+      hint = `拼音：${idiom.pinyin}`;
+    } else if (type === 'desc') {
+      hint = `释义：${idiom.explanation.substring(0, 20)}...`;
+    }
+    
+    res.json({
+      success: true,
+      data: { hint }
+    });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
 app.post('/api/guess-image/result', async (req, res) => {
   try {
     const { score, correctCount, totalRounds, difficulty, duration, wrongIdioms, maxStreak } = req.body;
+    
+    await run(`INSERT INTO guess_history 
+      (score, correct_count, total_rounds, difficulty, duration, wrong_idioms, game_type) 
+      VALUES (?, ?, ?, ?, ?, ?, ?)`,
+      [score, correctCount, totalRounds, difficulty, duration, JSON.stringify(wrongIdioms || []), 'image']);
+
+    await run(`UPDATE guess_stats SET value = CAST(value AS INTEGER) + 1 WHERE key = 'guess_image_total_games'`);
+    await run(`UPDATE guess_stats SET value = CAST(value AS INTEGER) + ? WHERE key = 'guess_image_total_correct'`, [correctCount]);
+    
+    const maxScore = await query(`SELECT value FROM guess_stats WHERE key = 'guess_image_max_score'`);
+    if (score > parseInt(maxScore[0].value)) {
+      await run(`UPDATE guess_stats SET value = ? WHERE key = 'guess_image_max_score'`, [score.toString()]);
+    }
+    
+    const streak = maxStreak || 0;
+    const maxStreakRecord = await query(`SELECT value FROM guess_stats WHERE key = 'guess_image_max_streak'`);
+    if (streak > parseInt(maxStreakRecord[0].value)) {
+      await run(`UPDATE guess_stats SET value = ? WHERE key = 'guess_image_max_streak'`, [streak.toString()]);
+    }
+
+    if (wrongIdioms && wrongIdioms.length > 0) {
+      for (const w of wrongIdioms) {
+        await run('INSERT INTO mistakes (idiom, expected_char) VALUES (?, ?)',
+          [w.idiom || '', w.expectedChar || '']);
+      }
+    }
     
     res.json({ success: true });
   } catch (err) {

@@ -105,12 +105,12 @@ export function saveGuessResult(score, correctCount, totalRounds, difficulty, du
   return api.post('/guess/result', { score, correctCount, totalRounds, difficulty, duration, wrongIdioms, maxStreak })
 }
 
-export function getGuessStats() {
-  return api.get('/guess/stats')
+export function getGuessStats(gameType = 'all') {
+  return api.get('/guess/stats', { params: { game_type: gameType } })
 }
 
-export function getGuessHistory(page = 1, limit = 10) {
-  return api.get('/guess/history', { params: { page, limit } })
+export function getGuessHistory(page = 1, limit = 10, gameType = 'all') {
+  return api.get('/guess/history', { params: { page, limit, game_type: gameType } })
 }
 
 export function getGuessImageQuestion(difficulty = 'normal', reset = false) {
@@ -119,6 +119,10 @@ export function getGuessImageQuestion(difficulty = 'normal', reset = false) {
 
 export function verifyGuessImageAnswer(idiomId, userAnswer) {
   return api.post('/guess-image/verify', { idiomId, userAnswer })
+}
+
+export function getGuessImageHint(idiomId, type = 'first') {
+  return api.get('/guess-image/hint', { params: { idiomId, type } })
 }
 
 export function saveGuessImageResult(score, correctCount, totalRounds, difficulty, duration, wrongIdioms, maxStreak) {

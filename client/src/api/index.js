@@ -128,3 +128,47 @@ export function getGuessImageHint(idiomId, type = 'first') {
 export function saveGuessImageResult(score, correctCount, totalRounds, difficulty, duration, wrongIdioms, maxStreak) {
   return api.post('/guess-image/result', { score, correctCount, totalRounds, difficulty, duration, wrongIdioms, maxStreak })
 }
+
+export function getDailyChallengeInfo() {
+  return api.get('/daily-challenge/info')
+}
+
+export function getDailyChallengeQuestion(index) {
+  return api.get(`/daily-challenge/question/${index}`)
+}
+
+export function verifyDailyChallengeAnswer(index, userAnswer) {
+  return api.post(`/daily-challenge/verify/${index}`, { userAnswer })
+}
+
+export function submitDailyChallenge(score, correctCount, duration, answers) {
+  return api.post('/daily-challenge/submit', { score, correctCount, duration, answers })
+}
+
+export function getDailyChallengeLeaderboard(date) {
+  return api.get('/daily-challenge/leaderboard', { params: { date } })
+}
+
+export function getDailyChallengeHistory(page = 1, limit = 10) {
+  return api.get('/daily-challenge/history', { params: { page, limit } })
+}
+
+export function getFillBlankQuestion(difficulty = 'easy') {
+  return api.get('/fill-blank/question', { params: { difficulty } })
+}
+
+export function verifyFillBlankAnswer(idiomId, userAnswer) {
+  return api.post('/fill-blank/verify', { idiomId, userAnswer })
+}
+
+export function saveFillBlankResult(score, correctCount, totalRounds, difficulty, duration, wrongIdioms, maxStreak) {
+  return api.post('/fill-blank/result', { score, correctCount, totalRounds, difficulty, duration, wrongIdioms, maxStreak })
+}
+
+export function getFillBlankStats() {
+  return api.get('/fill-blank/stats')
+}
+
+export function getBadges() {
+  return api.get('/badges')
+}

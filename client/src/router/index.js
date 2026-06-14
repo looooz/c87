@@ -8,6 +8,9 @@ import Game from '../views/Game.vue'
 import GuessIdiom from '../views/GuessIdiom.vue'
 import GuessHistory from '../views/GuessHistory.vue'
 import GuessImage from '../views/GuessImage.vue'
+import DailyChallenge from '../views/DailyChallenge.vue'
+import FillBlank from '../views/FillBlank.vue'
+import Settings from '../views/Settings.vue'
 
 const routes = [
   { path: '/', component: Home },
@@ -18,7 +21,10 @@ const routes = [
   { path: '/game/:mode', component: Game, props: true },
   { path: '/guess', component: GuessIdiom },
   { path: '/guess-history', component: GuessHistory },
-  { path: '/guess-image', component: GuessImage }
+  { path: '/guess-image', component: GuessImage },
+  { path: '/daily-challenge', component: DailyChallenge },
+  { path: '/fill-blank', component: FillBlank },
+  { path: '/settings', component: Settings }
 ]
 
 const router = createRouter({

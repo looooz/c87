@@ -10,6 +10,13 @@
     </div>
 
     <div class="mode-cards">
+      <router-link to="/daily-challenge" class="mode-card daily">
+        <div class="mode-icon">📅</div>
+        <h2>每日挑战</h2>
+        <p>每天5道成语题，连续挑战赢勋章，争夺排行榜榜首！</p>
+        <span class="mode-tag">每日更新</span>
+      </router-link>
+
       <router-link to="/game/classic" class="mode-card classic">
         <div class="mode-icon">🎮</div>
         <h2>经典模式</h2>
@@ -22,6 +29,13 @@
         <h2>限时模式</h2>
         <p>每轮30秒倒计时，考验你的成语储备和反应速度！</p>
         <span class="mode-tag">紧张刺激</span>
+      </router-link>
+
+      <router-link to="/fill-blank" class="mode-card fillblank">
+        <div class="mode-icon">✏️</div>
+        <h2>填空模式</h2>
+        <p>填写不完整的成语，三级难度可选，连续答对有加成！</p>
+        <span class="mode-tag">益智练习</span>
       </router-link>
 
       <router-link to="/guess" class="mode-card guess">
@@ -323,8 +337,24 @@ onMounted(() => {
   background: linear-gradient(90deg, #f093fb, #f5576c);
 }
 
+.mode-card.daily::before {
+  background: linear-gradient(90deg, #f59e0b, #d97706);
+}
+
+.mode-card.fillblank::before {
+  background: linear-gradient(90deg, #06b6d4, #0891b2);
+}
+
 .mode-card.picture:hover {
   border-color: #f093fb;
+}
+
+.mode-card.daily:hover {
+  border-color: #f59e0b;
+}
+
+.mode-card.fillblank:hover {
+  border-color: #06b6d4;
 }
 
 .mode-card.picture .mode-tag {
@@ -334,6 +364,24 @@ onMounted(() => {
 
 .dark .mode-card.picture .mode-tag {
   background: linear-gradient(135deg, rgba(240, 147, 251, 0.25), rgba(245, 87, 108, 0.25));
+}
+
+.mode-card.daily .mode-tag {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(217, 119, 6, 0.15));
+  color: #f59e0b;
+}
+
+.dark .mode-card.daily .mode-tag {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(217, 119, 6, 0.25));
+}
+
+.mode-card.fillblank .mode-tag {
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.15), rgba(8, 145, 178, 0.15));
+  color: #06b6d4;
+}
+
+.dark .mode-card.fillblank .mode-tag {
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.25), rgba(8, 145, 178, 0.25));
 }
 
 .mode-icon {

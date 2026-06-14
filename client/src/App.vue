@@ -3,17 +3,25 @@
     <header class="header">
       <div class="header-content">
         <h1>成语接龙</h1>
-        <button class="theme-toggle" @click="toggleTheme" :title="isDark ? '切换到亮色模式' : '切换到暗色模式'">
-          {{ isDark ? '☀️' : '🌙' }}
-        </button>
+        <div class="header-actions">
+          <router-link to="/settings" class="settings-btn" title="设置">
+            ⚙️
+          </router-link>
+          <button class="theme-toggle" @click="toggleTheme" :title="currentTheme === 'dark' ? '切换到亮色模式' : '切换到暗色模式'">
+            {{ currentTheme === 'dark' ? '☀️' : '🌙' }}
+          </button>
+        </div>
       </div>
       <nav class="nav">
         <router-link to="/">首页</router-link>
+        <router-link to="/daily-challenge">每日挑战</router-link>
+        <router-link to="/game/classic">经典模式</router-link>
+        <router-link to="/game/timed">限时模式</router-link>
+        <router-link to="/fill-blank">填空模式</router-link>
+        <router-link to="/guess">猜成语</router-link>
         <router-link to="/library">成语库</router-link>
-        <router-link to="/favorites">我的收藏</router-link>
+        <router-link to="/favorites">收藏</router-link>
         <router-link to="/mistakes">错题本</router-link>
-        <router-link to="/history">接龙记录</router-link>
-        <router-link to="/guess-history">猜成语记录</router-link>
       </nav>
     </header>
     <main class="main">
@@ -25,35 +33,53 @@
 <script setup>
 import { ref, onMounted, watch } from 'vue'
 
-const isDark = ref(false)
+const currentTheme = ref('default')
 
-function toggleTheme() {
-  isDark.value = !isDark.value
+const themeBackgrounds = {
+  'default': 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+  'gufeng': 'linear-gradient(135deg, #d4a574 0%, #8b4513 100%)',
+  'dark': 'linear-gradient(135deg, #1e1b4b 0%, #312e81 100%)',
+  'fresh': 'linear-gradient(135deg, #10b981 0%, #059669 100%)'
 }
 
-function applyTheme() {
-  if (isDark.value) {
-    document.documentElement.classList.add('dark')
-    document.body.style.background = 'linear-gradient(135deg, #1e1b4b 0%, #312e81 100%)'
+function toggleTheme() {
+  if (currentTheme.value === 'dark') {
+    currentTheme.value = 'default'
   } else {
-    document.documentElement.classList.remove('dark')
-    document.body.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)'
+    currentTheme.value = 'dark'
   }
 }
 
-watch(isDark, (newVal) => {
-  localStorage.setItem('theme', newVal ? 'dark' : 'light')
+function applyTheme() {
+  const html = document.documentElement
+  html.classList.remove('dark', 'theme-gufeng', 'theme-fresh')
+
+  if (currentTheme.value === 'dark') {
+    html.classList.add('dark')
+  } else if (currentTheme.value === 'gufeng') {
+    html.classList.add('theme-gufeng')
+  } else if (currentTheme.value === 'fresh') {
+    html.classList.add('theme-fresh')
+  }
+
+  document.body.style.background = themeBackgrounds[currentTheme.value] || themeBackgrounds.default
+}
+
+watch(currentTheme, (newVal) => {
+  localStorage.setItem('theme', newVal)
   applyTheme()
 })
 
 onMounted(() => {
   const savedTheme = localStorage.getItem('theme')
-  if (savedTheme === 'dark') {
-    isDark.value = true
+  if (savedTheme && ['default', 'gufeng', 'dark', 'fresh'].includes(savedTheme)) {
+    currentTheme.value = savedTheme
+  } else if (savedTheme === 'dark') {
+    currentTheme.value = 'dark'
   } else if (savedTheme === 'light') {
-    isDark.value = false
+    currentTheme.value = 'default'
   } else {
-    isDark.value = window.matchMedia('(prefers-color-scheme: dark)').matches
+    currentTheme.value = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default'
   }
   applyTheme()
 })
@@ -88,6 +114,35 @@ body {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 0.75rem;
+}
+
+.header-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.settings-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  cursor: pointer;
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+  box-shadow: var(--shadow-sm);
+  text-decoration: none;
+}
+
+.settings-btn:hover {
+  transform: scale(1.1) rotate(30deg);
+  box-shadow: var(--shadow-md);
+  background: var(--border-color);
 }
 
 .header h1 {

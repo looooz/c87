@@ -112,3 +112,15 @@ export function getGuessStats() {
 export function getGuessHistory(page = 1, limit = 10) {
   return api.get('/guess/history', { params: { page, limit } })
 }
+
+export function getGuessImageQuestion(difficulty = 'normal', reset = false) {
+  return api.get('/guess-image/question', { params: { difficulty, reset } })
+}
+
+export function verifyGuessImageAnswer(idiomId, userAnswer) {
+  return api.post('/guess-image/verify', { idiomId, userAnswer })
+}
+
+export function saveGuessImageResult(score, correctCount, totalRounds, difficulty, duration, wrongIdioms, maxStreak) {
+  return api.post('/guess-image/result', { score, correctCount, totalRounds, difficulty, duration, wrongIdioms, maxStreak })
+}

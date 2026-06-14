@@ -30,6 +30,13 @@
         <p>根据释义猜成语，从打乱的字库中选出正确的字组成成语。</p>
         <span class="mode-tag">益智趣味</span>
       </router-link>
+
+      <router-link to="/guess-image" class="mode-card picture">
+        <div class="mode-icon">🖼️</div>
+        <h2>看图猜成语</h2>
+        <p>看emoji表情图猜成语，选完第4字自动提交，答对直接跳下一题！</p>
+        <span class="mode-tag">趣味挑战</span>
+      </router-link>
     </div>
 
     <div class="stats-tabs">
@@ -301,6 +308,19 @@ onMounted(() => {
 
 .mode-card.guess:hover {
   border-color: #11998e;
+}
+
+.mode-card.picture::before {
+  background: linear-gradient(90deg, #f093fb, #f5576c);
+}
+
+.mode-card.picture:hover {
+  border-color: #f093fb;
+}
+
+.mode-card.picture .mode-tag {
+  background: linear-gradient(135deg, rgba(240, 147, 251, 0.15), rgba(245, 87, 108, 0.15));
+  color: #f093fb;
 }
 
 .mode-icon {

@@ -1,0 +1,322 @@
+[
+  {
+    "idiom": "画蛇添足",
+    "pinyin": "huà shé tiān zú",
+    "explanation": "画蛇时给蛇添上脚，比喻做了多余的事反而不恰当",
+    "source": "《战国策》",
+    "imageEmojis": ["🐍", "✏️", "🦶", "➕"],
+    "imageDesc": "一条蛇、一支笔、一只脚、加号"
+  },
+  {
+    "idiom": "守株待兔",
+    "pinyin": "shǒu zhū dài tù",
+    "explanation": "守在树旁等待兔子撞死，比喻不劳而获或死守经验",
+    "source": "《韩非子》",
+    "imageEmojis": ["🌳", "👀", "⏳", "🐰"],
+    "imageDesc": "一棵树、眼睛看、沙漏等待、兔子"
+  },
+  {
+    "idiom": "亡羊补牢",
+    "pinyin": "wáng yáng bǔ láo",
+    "explanation": "羊丢失后修补羊圈，比喻出了问题及时补救",
+    "source": "《战国策》",
+    "imageEmojis": ["🐑", "💨", "🔧", "🏚️"],
+    "imageDesc": "羊、跑走、工具修理、房屋"
+  },
+  {
+    "idiom": "刻舟求剑",
+    "pinyin": "kè zhōu qiú jiàn",
+    "explanation": "在船上刻记号找掉入水中的剑，比喻拘泥不知变通",
+    "source": "《吕氏春秋》",
+    "imageEmojis": ["🚣", "✂️", "🔍", "⚔️"],
+    "imageDesc": "划船、刻记号、寻找、宝剑"
+  },
+  {
+    "idiom": "井底之蛙",
+    "pinyin": "jǐng dǐ zhī wā",
+    "explanation": "井底的青蛙，比喻见识短浅的人",
+    "source": "《庄子》",
+    "imageEmojis": ["🕳️", "⬇️", "🐸", "🌊"],
+    "imageDesc": "洞口、向下、青蛙、井水"
+  },
+  {
+    "idiom": "掩耳盗铃",
+    "pinyin": "yǎn ěr dào líng",
+    "explanation": "捂住耳朵偷铃铛，比喻自己欺骗自己",
+    "source": "《吕氏春秋》",
+    "imageEmojis": ["🙉", "👐", "🦹", "🔔"],
+    "imageDesc": "捂耳朵、双手、小偷、铃铛"
+  },
+  {
+    "idiom": "对牛弹琴",
+    "pinyin": "duì niú tán qín",
+    "explanation": "对着牛弹琴，比喻对不懂道理的人讲道理",
+    "source": "《牟子》",
+    "imageEmojis": ["🎯", "🐮", "🎵", "🎹"],
+    "imageDesc": "对着、牛、音乐、弹琴"
+  },
+  {
+    "idiom": "叶公好龙",
+    "pinyin": "yè gōng hào lóng",
+    "explanation": "叶公喜欢龙但真龙来了却害怕，比喻表面爱好实际害怕",
+    "source": "《新序》",
+    "imageEmojis": ["👨", "❤️", "🐉", "😱"],
+    "imageDesc": "男人、爱心喜欢、龙、惊恐"
+  },
+  {
+    "idiom": "狐假虎威",
+    "pinyin": "hú jiǎ hǔ wēi",
+    "explanation": "狐狸假借老虎的威势，比喻依仗别人的势力欺压人",
+    "source": "《战国策》",
+    "imageEmojis": ["🦊", "🤝", "🐯", "💪"],
+    "imageDesc": "狐狸、借助、老虎、威风"
+  },
+  {
+    "idiom": "画龙点睛",
+    "pinyin": "huà lóng diǎn jīng",
+    "explanation": "画龙时点上眼睛，比喻关键之处一笔传神",
+    "source": "《历代名画记》",
+    "imageEmojis": ["✏️", "🐉", "👁️", "✨"],
+    "imageDesc": "画笔、龙、眼睛、闪光"
+  },
+  {
+    "idiom": "杯弓蛇影",
+    "pinyin": "bēi gōng shé yǐng",
+    "explanation": "酒杯里弓的影子误以为是蛇，比喻疑神疑鬼",
+    "source": "《晋书》",
+    "imageEmojis": ["🥃", "🏹", "🐍", "👻"],
+    "imageDesc": "酒杯、弓箭、蛇、影子"
+  },
+  {
+    "idiom": "滥竽充数",
+    "pinyin": "làn yú chōng shù",
+    "explanation": "不会吹竽的人混在乐队里凑数，比喻无本领的冒充有本领",
+    "source": "《韩非子》",
+    "imageEmojis": ["🎺", "🤥", "👥", "🔢"],
+    "imageDesc": "竽乐器、说谎、众人、数字"
+  },
+  {
+    "idiom": "自相矛盾",
+    "pinyin": "zì xiāng máo dùn",
+    "explanation": "自己的言行前后互相抵触",
+    "source": "《韩非子》",
+    "imageEmojis": ["🗡️", "🛡️", "⚔️", "❌"],
+    "imageDesc": "长矛、盾牌、冲突、错误"
+  },
+  {
+    "idiom": "揠苗助长",
+    "pinyin": "yà miáo zhù zhǎng",
+    "explanation": "把苗拔起帮助其生长，比喻违反事物发展规律急于求成",
+    "source": "《孟子》",
+    "imageEmojis": ["🌱", "🤚", "⬆️", "🌾"],
+    "imageDesc": "秧苗、手拔、向上、庄稼"
+  },
+  {
+    "idiom": "悬梁刺股",
+    "pinyin": "xuán liáng cì gǔ",
+    "explanation": "把头发挂在梁上用锥子刺大腿，形容刻苦学习",
+    "source": "《战国策》",
+    "imageEmojis": ["💇", "🪢", "📍", "🦵"],
+    "imageDesc": "头发、绳子房梁、锥子、大腿"
+  },
+  {
+    "idiom": "卧薪尝胆",
+    "pinyin": "wò xīn cháng dǎn",
+    "explanation": "睡在柴草上尝苦胆，形容发愤图强",
+    "source": "《史记》",
+    "imageEmojis": ["🛌", "🪵", "👅", "💊"],
+    "imageDesc": "睡觉、柴草、舌头尝、苦胆"
+  },
+  {
+    "idiom": "破釜沉舟",
+    "pinyin": "pò fǔ chén zhōu",
+    "explanation": "打破饭锅沉掉渡船，比喻下定决心不顾一切",
+    "source": "《史记》",
+    "imageEmojis": ["💥", "🍲", "⬇️", "⛵"],
+    "imageDesc": "打破、锅、下沉、船"
+  },
+  {
+    "idiom": "纸上谈兵",
+    "pinyin": "zhǐ shàng tán bīng",
+    "explanation": "在纸面上谈论用兵，比喻空谈理论不能解决实际问题",
+    "source": "《史记》",
+    "imageEmojis": ["📄", "☝️", "💬", "⚔️"],
+    "imageDesc": "纸张、上面、谈论、兵法"
+  },
+  {
+    "idiom": "完璧归赵",
+    "pinyin": "wán bì guī zhào",
+    "explanation": "把和氏璧完好地送回赵国，比喻原物完好归还",
+    "source": "《史记》",
+    "imageEmojis": ["💎", "✅", "🎁", "🏰"],
+    "imageDesc": "玉璧、完好、归还、赵国"
+  },
+  {
+    "idiom": "负荆请罪",
+    "pinyin": "fù jīng qǐng zuì",
+    "explanation": "背着荆条请求责罚，表示主动向人认错赔罪",
+    "source": "《史记》",
+    "imageEmojis": ["🎒", "🌿", "🙇", "😔"],
+    "imageDesc": "背负、荆条、下跪请罪、愧疚"
+  },
+  {
+    "idiom": "指鹿为马",
+    "pinyin": "zhǐ lù wéi mǎ",
+    "explanation": "指着鹿说是马，比喻故意颠倒黑白混淆是非",
+    "source": "《史记》",
+    "imageEmojis": ["👆", "🦌", "🟰", "🐴"],
+    "imageDesc": "手指、鹿、等于、马"
+  },
+  {
+    "idiom": "闻鸡起舞",
+    "pinyin": "wén jī qǐ wǔ",
+    "explanation": "听到鸡叫就起床练剑，比喻有志报国的人及时奋起",
+    "source": "《晋书》",
+    "imageEmojis": ["👂", "🐓", "🌅", "🤺"],
+    "imageDesc": "听、鸡叫、日出、舞剑"
+  },
+  {
+    "idiom": "望梅止渴",
+    "pinyin": "wàng méi zhǐ kě",
+    "explanation": "望着梅子缓解口渴，比喻用空想来安慰自己",
+    "source": "《世说新语》",
+    "imageEmojis": ["👀", "🍒", "🚫", "🥵"],
+    "imageDesc": "望、梅子、停止、口渴"
+  },
+  {
+    "idiom": "程门立雪",
+    "pinyin": "chéng mén lì xuě",
+    "explanation": "在程颐门前冒雪等待，形容尊师重道",
+    "source": "《宋史》",
+    "imageEmojis": ["🚪", "🧑‍🏫", "🧍", "❄️"],
+    "imageDesc": "门、老师、站立、雪花"
+  },
+  {
+    "idiom": "三顾茅庐",
+    "pinyin": "sān gù máo lú",
+    "explanation": "刘备三次拜访诸葛亮的草庐，比喻真心诚意一再邀请",
+    "source": "《三国志》",
+    "imageEmojis": ["3️⃣", "🚶", "🏠", "🌾"],
+    "imageDesc": "三次、拜访、房屋、茅草"
+  },
+  {
+    "idiom": "入木三分",
+    "pinyin": "rù mù sān fēn",
+    "explanation": "笔力深入木板三分，形容书法笔力强劲或见解深刻",
+    "source": "《书断》",
+    "imageEmojis": ["📝", "🪵", "3️⃣", "📏"],
+    "imageDesc": "写字、木头、三分、尺度"
+  },
+  {
+    "idiom": "口若悬河",
+    "pinyin": "kǒu ruò xuán hé",
+    "explanation": "说话像河水下泻滔滔不绝，形容能言善辩",
+    "source": "《世说新语》",
+    "imageEmojis": ["👄", "🟰", "⬇️", "🌊"],
+    "imageDesc": "嘴巴、好像、悬下、河水"
+  },
+  {
+    "idiom": "草木皆兵",
+    "pinyin": "cǎo mù jiē bīng",
+    "explanation": "把花草树木都当成敌兵，形容极度惊恐疑神疑鬼",
+    "source": "《晋书》",
+    "imageEmojis": ["🌿", "🌳", "➡️", "⚔️"],
+    "imageDesc": "草、树木、变成、士兵"
+  },
+  {
+    "idiom": "风声鹤唳",
+    "pinyin": "fēng shēng hè lì",
+    "explanation": "听到风声和鹤叫都以为是追兵，形容惊慌失措",
+    "source": "《晋书》",
+    "imageEmojis": ["💨", "🔊", "🦢", "😨"],
+    "imageDesc": "风、声音、鹤、恐惧"
+  },
+  {
+    "idiom": "四面楚歌",
+    "pinyin": "sì miàn chǔ gē",
+    "explanation": "四面八方都传来楚地的歌声，比喻陷入孤立无援的境地",
+    "source": "《史记》",
+    "imageEmojis": ["4️⃣", "🧭", "🎶", "😢"],
+    "imageDesc": "四方、方向、楚歌、悲伤"
+  },
+  {
+    "idiom": "一字千金",
+    "pinyin": "yī zì qiān jīn",
+    "explanation": "一个字价值千金，形容文字价值极高文辞精彩",
+    "source": "《史记》",
+    "imageEmojis": ["1️⃣", "🔤", "💎", "💰"],
+    "imageDesc": "一个、字、千金、贵重"
+  },
+  {
+    "idiom": "一诺千金",
+    "pinyin": "yī nuò qiān jīn",
+    "explanation": "一句诺言价值千金，形容说话算数极有信用",
+    "source": "《史记》",
+    "imageEmojis": ["1️⃣", "🤝", "💯", "🪙"],
+    "imageDesc": "一个、承诺、百分百、千金"
+  },
+  {
+    "idiom": "一毛不拔",
+    "pinyin": "yī máo bù bá",
+    "explanation": "连一根汗毛也不肯拔，形容极其吝啬自私",
+    "source": "《孟子》",
+    "imageEmojis": ["1️⃣", "💇", "🚫", "🖐️"],
+    "imageDesc": "一根、毫毛、不拔、手护着"
+  },
+  {
+    "idiom": "一举两得",
+    "pinyin": "yī jǔ liǎng dé",
+    "explanation": "做一件事得到两方面的好处",
+    "source": "《东观汉记》",
+    "imageEmojis": ["1️⃣", "🦶", "2️⃣", "🎁"],
+    "imageDesc": "一次、举动、两个、收获"
+  },
+  {
+    "idiom": "一箭双雕",
+    "pinyin": "yī jiàn shuāng diāo",
+    "explanation": "一支箭射中两只雕，比喻一举两得",
+    "source": "《北史》",
+    "imageEmojis": ["🏹", "1️⃣", "2️⃣", "🦅"],
+    "imageDesc": "弓箭、一支、两只、大雕"
+  },
+  {
+    "idiom": "水落石出",
+    "pinyin": "shuǐ luò shí chū",
+    "explanation": "水位下降石头显露出来，比喻事情真相大白",
+    "source": "《醉翁亭记》",
+    "imageEmojis": ["💧", "⬇️", "🪨", "➡️"],
+    "imageDesc": "水、落下、石头、露出"
+  },
+  {
+    "idiom": "火上浇油",
+    "pinyin": "huǒ shàng jiāo yóu",
+    "explanation": "往火上倒油，比喻使人更加愤怒或使事态更加严重",
+    "source": "《元曲》",
+    "imageEmojis": ["🔥", "⬆️", "⛽", "💥"],
+    "imageDesc": "火、上面、加油、爆炸"
+  },
+  {
+    "idiom": "雪中送炭",
+    "pinyin": "xuě zhōng sòng tàn",
+    "explanation": "下雪天送炭给人取暖，比喻在人急需时给予帮助",
+    "source": "《宋纪》",
+    "imageEmojis": ["❄️", "➡️", "🎁", "🪨"],
+    "imageDesc": "雪天、送、礼物、煤炭"
+  },
+  {
+    "idiom": "锦上添花",
+    "pinyin": "jǐn shàng tiān huā",
+    "explanation": "在锦上再绣花，比喻好上加好美上添美",
+    "source": "《祖堂集》",
+    "imageEmojis": ["🎨", "➕", "🌸", "✨"],
+    "imageDesc": "锦缎、添加、花朵、更美"
+  },
+  {
+    "idiom": "落井下石",
+    "pinyin": "luò jǐng xià shí",
+    "explanation": "看见人掉进井里不救反而往下扔石头，比喻乘人之危加以陷害",
+    "source": "《柳子厚墓志铭》",
+    "imageEmojis": ["🕳️", "⬇️", "🪨", "👎"],
+    "imageDesc": "井口、落下、石头、陷害"
+  }
+]

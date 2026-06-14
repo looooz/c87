@@ -858,6 +858,137 @@ app.get('/api/guess/history', async (req, res) => {
   }
 });
 
+const fs = require('fs');
+const imageIdiomsData = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'imageIdioms.json'), 'utf8'));
+
+let imageIdiomPool = [];
+let usedImageIdiomIds = new Set();
+
+function resetImageIdiomPool() {
+  imageIdiomPool = [...imageIdiomsData];
+  usedImageIdiomIds.clear();
+  for (let i = imageIdiomPool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [imageIdiomPool[i], imageIdiomPool[j]] = [imageIdiomPool[j], imageIdiomPool[i]];
+  }
+}
+
+resetImageIdiomPool();
+
+function getRandomImageDistractorChars(count, excludeIdiom) {
+  const excludeChars = excludeIdiom.split('');
+  const allChars = new Set();
+  
+  imageIdiomsData.forEach(item => {
+    item.idiom.split('').forEach(c => allChars.add(c));
+  });
+  
+  excludeChars.forEach(c => allChars.delete(c));
+  
+  const charArray = Array.from(allChars);
+  for (let i = charArray.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [charArray[i], charArray[j]] = [charArray[j], charArray[i]];
+  }
+  
+  return charArray.slice(0, Math.min(count, charArray.length));
+}
+
+app.get('/api/guess-image/question', async (req, res) => {
+  try {
+    const { difficulty = 'normal', reset = 'false' } = req.query;
+    
+    if (reset === 'true' || imageIdiomPool.length === 0) {
+      resetImageIdiomPool();
+    }
+    
+    if (imageIdiomPool.length === 0) {
+      resetImageIdiomPool();
+    }
+    
+    const idiom = imageIdiomPool.pop();
+    usedImageIdiomIds.add(idiom.idiom);
+    
+    let distractorCount;
+    switch (difficulty) {
+      case 'easy': distractorCount = 6; break;
+      case 'hard': distractorCount = 14; break;
+      case 'normal':
+      default: distractorCount = 10; break;
+    }
+    
+    const distractors = getRandomImageDistractorChars(distractorCount, idiom.idiom);
+    const answerChars = idiom.idiom.split('');
+    const allChars = shuffleArray([...answerChars, ...distractors]);
+    
+    const charList = allChars.map((char, index) => ({
+      id: index,
+      char,
+      selected: false
+    }));
+    
+    res.json({
+      success: true,
+      data: {
+        idiomId: idiom.idiom,
+        idiom: idiom.idiom,
+        pinyin: idiom.pinyin,
+        explanation: idiom.explanation,
+        source: idiom.source,
+        imageEmojis: idiom.imageEmojis,
+        imageDesc: idiom.imageDesc,
+        charList,
+        answerLength: idiom.idiom.length,
+        remaining: imageIdiomPool.length
+      }
+    });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+app.post('/api/guess-image/verify', async (req, res) => {
+  try {
+    const { idiomId, userAnswer } = req.body;
+    
+    if (!idiomId || !userAnswer) {
+      res.json({ success: false, error: '参数不完整' });
+      return;
+    }
+    
+    const idiom = imageIdiomsData.find(i => i.idiom === idiomId);
+    if (!idiom) {
+      res.status(404).json({ success: false, error: '成语不存在' });
+      return;
+    }
+    
+    const isCorrect = userAnswer === idiom.idiom;
+    
+    res.json({
+      success: true,
+      data: {
+        correct: isCorrect,
+        answer: idiom.idiom,
+        pinyin: idiom.pinyin,
+        explanation: idiom.explanation,
+        source: idiom.source
+      }
+    });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+app.post('/api/guess-image/result', async (req, res) => {
+  try {
+    const { score, correctCount, totalRounds, difficulty, duration, wrongIdioms, maxStreak } = req.body;
+    
+    res.json({ success: true });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
 app.listen(PORT, async () => {
   await ensureGuessTables();
   console.log(`服务器运行在 http://localhost:${PORT}`);

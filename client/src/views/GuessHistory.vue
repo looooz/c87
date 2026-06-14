@@ -240,12 +240,12 @@ onMounted(() => {
 .tab-btn {
   flex: 1;
   padding: 0.875rem 1.25rem;
-  border: 2px solid #e5e7eb;
-  background: #f9fafb;
+  border: 2px solid var(--border-color);
+  background: var(--bg-tertiary);
   border-radius: 12px;
   font-size: 1rem;
   font-weight: 600;
-  color: #6b7280;
+  color: var(--text-secondary);
   cursor: pointer;
   transition: all 0.3s;
   position: relative;
@@ -254,9 +254,9 @@ onMounted(() => {
 
 .tab-btn:hover {
   transform: translateY(-2px);
-  border-color: #d1d5db;
-  background: #f3f4f6;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  border-color: var(--border-hover);
+  background: var(--bg-tertiary);
+  box-shadow: var(--shadow-sm);
 }
 
 .tab-btn.active {
@@ -300,17 +300,17 @@ onMounted(() => {
 .back-btn {
   padding: 0.5rem 1rem;
   border: none;
-  background: white;
+  background: var(--bg-secondary);
   border-radius: 8px;
   font-size: 0.95rem;
   font-weight: 600;
-  color: #666;
+  color: var(--text-secondary);
   cursor: pointer;
   transition: all 0.3s;
 }
 
 .back-btn:hover {
-  background: #f3f4f6;
+  background: var(--bg-tertiary);
   transform: translateX(-2px);
 }
 
@@ -348,14 +348,14 @@ onMounted(() => {
 .empty-wrap {
   text-align: center;
   padding: 4rem 2rem;
-  background: white;
+  background: var(--bg-secondary);
   border-radius: 16px;
 }
 
 .loading-spinner {
   width: 40px;
   height: 40px;
-  border: 3px solid #e5e7eb;
+  border: 3px solid var(--border-color);
   border-top-color: #11998e;
   border-radius: 50%;
   animation: spin 1s linear infinite;
@@ -373,12 +373,12 @@ onMounted(() => {
 
 .empty-text {
   font-size: 1.3rem;
-  color: #333;
+  color: var(--text-primary);
   margin-bottom: 0.5rem;
 }
 
 .empty-desc {
-  color: #888;
+  color: var(--text-muted);
   margin-bottom: 1.5rem;
 }
 
@@ -395,7 +395,7 @@ onMounted(() => {
 }
 
 .summary-card {
-  background: white;
+  background: var(--bg-secondary);
   border-radius: 12px;
   padding: 1.25rem;
   text-align: center;
@@ -404,7 +404,7 @@ onMounted(() => {
 
 .summary-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-md);
 }
 
 .summary-card.highlight {
@@ -424,7 +424,7 @@ onMounted(() => {
 
 .summary-label {
   font-size: 0.9rem;
-  color: #888;
+  color: var(--text-muted);
 }
 
 .history-list {
@@ -434,21 +434,21 @@ onMounted(() => {
 }
 
 .history-card {
-  background: white;
+  background: var(--bg-secondary);
   border-radius: 16px;
   padding: 1.25rem 1.5rem;
   transition: all 0.3s;
-  border-left: 4px solid #e5e7eb;
+  border-left: 4px solid var(--border-color);
 }
 
 .history-card:hover {
   transform: translateX(4px);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-md);
 }
 
 .history-card.high-score {
   border-left-color: #f59e0b;
-  background: linear-gradient(90deg, rgba(245, 158, 11, 0.05), white 30%);
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.05), var(--bg-secondary) 30%);
 }
 
 .card-header {
@@ -457,7 +457,7 @@ onMounted(() => {
   align-items: center;
   margin-bottom: 0.75rem;
   padding-bottom: 0.75rem;
-  border-bottom: 1px dashed #e5e7eb;
+  border-bottom: 1px dashed var(--border-color);
 }
 
 .card-left {
@@ -504,7 +504,7 @@ onMounted(() => {
 
 .card-date {
   font-size: 0.85rem;
-  color: #999;
+  color: var(--text-muted);
 }
 
 .card-stats {
@@ -525,13 +525,13 @@ onMounted(() => {
 
 .stat-text {
   font-size: 0.9rem;
-  color: #666;
+  color: var(--text-secondary);
 }
 
 .wrong-section {
   margin-top: 0.75rem;
   padding-top: 0.75rem;
-  border-top: 1px dashed #e5e7eb;
+  border-top: 1px dashed var(--border-color);
   display: flex;
   gap: 0.5rem;
   flex-wrap: wrap;
@@ -545,7 +545,7 @@ onMounted(() => {
 
 .wrong-list {
   font-size: 0.85rem;
-  color: #666;
+  color: var(--text-secondary);
 }
 
 .pagination {
@@ -559,12 +559,12 @@ onMounted(() => {
 
 .page-btn {
   padding: 0.5rem 1.25rem;
-  border: 2px solid #e5e7eb;
-  background: white;
+  border: 2px solid var(--border-color);
+  background: var(--bg-secondary);
   border-radius: 8px;
   font-size: 0.9rem;
   font-weight: 600;
-  color: #666;
+  color: var(--text-secondary);
   cursor: pointer;
   transition: all 0.3s;
 }
@@ -581,7 +581,28 @@ onMounted(() => {
 
 .page-info {
   font-size: 0.9rem;
-  color: #888;
+  color: var(--text-muted);
+}
+
+:global(.dark) .difficulty-badge.easy {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.3), rgba(16, 185, 129, 0.2));
+}
+
+:global(.dark) .difficulty-badge.normal {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.3), rgba(59, 130, 246, 0.2));
+}
+
+:global(.dark) .difficulty-badge.hard {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.3), rgba(239, 68, 68, 0.2));
+}
+
+:global(.dark) .summary-card.highlight {
+  background: linear-gradient(135deg, rgba(17, 153, 142, 0.2), rgba(56, 239, 125, 0.2));
+  border: 2px solid rgba(17, 153, 142, 0.5);
+}
+
+:global(.dark) .history-card.high-score {
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.15), var(--bg-secondary) 30%);
 }
 
 @media (max-width: 600px) {

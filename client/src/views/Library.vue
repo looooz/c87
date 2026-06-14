@@ -184,7 +184,7 @@ onMounted(() => {
 }
 
 .page-header h2 {
-  color: #333;
+  color: var(--text-primary);
   margin-bottom: 1rem;
 }
 
@@ -195,22 +195,28 @@ onMounted(() => {
 .search-input {
   width: 100%;
   padding: 0.75rem 1rem;
-  border: 2px solid #e0e0e0;
+  border: 2px solid var(--border-color);
   border-radius: 10px;
   font-size: 1rem;
   transition: all 0.3s;
+  background: var(--input-bg);
+  color: var(--text-primary);
 }
 
 .search-input:focus {
   outline: none;
-  border-color: #764ba2;
+  border-color: var(--accent-color);
   box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.15);
+}
+
+.search-input::placeholder {
+  color: var(--text-muted);
 }
 
 .loading, .empty {
   text-align: center;
   padding: 3rem;
-  color: #999;
+  color: var(--text-muted);
   font-size: 1.1rem;
 }
 
@@ -222,18 +228,19 @@ onMounted(() => {
 }
 
 .idiom-card {
-  background: white;
+  background: var(--bg-secondary);
   border-radius: 12px;
   padding: 1.2rem;
   cursor: pointer;
   transition: all 0.3s;
-  border: 1px solid rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
 }
 
 .idiom-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 8px 25px rgba(118, 75, 162, 0.15);
-  border-color: rgba(118, 75, 162, 0.2);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(118, 75, 162, 0.3);
 }
 
 .idiom-main {
@@ -246,17 +253,17 @@ onMounted(() => {
 .idiom-text {
   font-size: 1.3rem;
   font-weight: 700;
-  color: #333;
+  color: var(--text-primary);
   letter-spacing: 0.05em;
 }
 
 .idiom-pinyin {
   font-size: 0.8rem;
-  color: #999;
+  color: var(--text-muted);
 }
 
 .idiom-explanation {
-  color: #666;
+  color: var(--text-secondary);
   font-size: 0.9rem;
   line-height: 1.6;
   margin-bottom: 0.5rem;
@@ -270,7 +277,7 @@ onMounted(() => {
 
 .idiom-source {
   font-size: 0.8rem;
-  color: #aaa;
+  color: var(--text-muted);
 }
 
 .fav-btn {
@@ -305,17 +312,18 @@ onMounted(() => {
 }
 
 .page-info {
-  color: #666;
+  color: var(--text-secondary);
   font-size: 0.95rem;
 }
 
 .detail-row {
   margin-bottom: 0.8rem;
   line-height: 1.7;
+  color: var(--text-primary);
 }
 
 .detail-label {
   font-weight: 600;
-  color: #764ba2;
+  color: var(--accent-color);
 }
 </style>

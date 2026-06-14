@@ -468,7 +468,7 @@ onUnmounted(() => {
   justify-content: space-between;
   align-items: center;
   padding: 1rem 1.5rem;
-  background: white;
+  background: var(--bg-secondary);
   border-radius: 16px;
   margin-bottom: 1.5rem;
   flex-wrap: wrap;
@@ -485,7 +485,7 @@ onUnmounted(() => {
 .game-title {
   font-size: 1.3rem;
   font-weight: 700;
-  background: linear-gradient(135deg, #667eea, #764ba2);
+  background: linear-gradient(135deg, #667eea, var(--accent-color));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -529,7 +529,7 @@ onUnmounted(() => {
 .btn-icon {
   padding: 0.4rem 0.8rem;
   border: none;
-  background: #f3f4f6;
+  background: var(--bg-tertiary);
   border-radius: 8px;
   cursor: pointer;
   font-size: 0.9rem;
@@ -537,20 +537,20 @@ onUnmounted(() => {
 }
 
 .btn-icon:hover {
-  background: #e5e7eb;
+  background: var(--border-color);
   transform: translateY(-1px);
 }
 
 .loading-wrap {
   text-align: center;
   padding: 4rem 2rem;
-  color: #999;
+  color: var(--text-muted);
 }
 
 .loading-spinner {
   width: 40px;
   height: 40px;
-  border: 3px solid #e5e7eb;
+  border: 3px solid var(--border-color);
   border-top-color: #667eea;
   border-radius: 50%;
   animation: spin 1s linear infinite;
@@ -568,7 +568,7 @@ onUnmounted(() => {
 }
 
 .question-card {
-  background: white;
+  background: var(--bg-secondary);
   border-radius: 16px;
   padding: 1.5rem;
   position: relative;
@@ -578,7 +578,7 @@ onUnmounted(() => {
 
 .question-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 8px 25px var(--shadow-md);
 }
 
 .question-label {
@@ -590,7 +590,7 @@ onUnmounted(() => {
 
 .question-text {
   font-size: 1.1rem;
-  color: #333;
+  color: var(--text-primary);
   line-height: 1.8;
 }
 
@@ -611,8 +611,8 @@ onUnmounted(() => {
 .source-text {
   margin-top: 0.75rem;
   padding-top: 0.75rem;
-  border-top: 1px dashed #e5e7eb;
-  color: #888;
+  border-top: 1px dashed var(--border-color);
+  color: var(--text-muted);
   font-size: 0.9rem;
 }
 
@@ -626,7 +626,7 @@ onUnmounted(() => {
 }
 
 .answer-area {
-  background: white;
+  background: var(--bg-secondary);
   border-radius: 16px;
   padding: 1.5rem;
   text-align: center;
@@ -646,11 +646,11 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #f3f4f6;
+  background: var(--bg-tertiary);
   border-radius: 12px;
   font-size: 1.5rem;
   font-weight: 600;
-  color: #333;
+  color: var(--text-primary);
   cursor: pointer;
   transition: all 0.3s;
   border: 2px solid transparent;
@@ -667,7 +667,7 @@ onUnmounted(() => {
 }
 
 .answer-slot.filled {
-  background: linear-gradient(135deg, #667eea, #764ba2);
+  background: linear-gradient(135deg, #667eea, var(--accent-color));
   color: white;
   transform: scale(1.05);
 }
@@ -683,7 +683,7 @@ onUnmounted(() => {
 }
 
 .slot-placeholder {
-  color: #bbb;
+  color: var(--text-muted);
   font-size: 1rem;
 }
 
@@ -719,14 +719,14 @@ onUnmounted(() => {
   margin-top: 0.75rem;
   font-size: 1.2rem;
   font-weight: 600;
-  color: #333;
+  color: var(--text-primary);
   letter-spacing: 0.1em;
 }
 
 .correct-pinyin {
   margin-top: 0.25rem;
   font-size: 0.9rem;
-  color: #888;
+  color: var(--text-muted);
 }
 
 .alternative-answer {
@@ -748,19 +748,19 @@ onUnmounted(() => {
 .alternative-idiom {
   font-size: 1.1rem;
   font-weight: 600;
-  color: #333;
+  color: var(--text-primary);
   letter-spacing: 0.05em;
 }
 
 .alternative-pinyin {
   font-size: 0.85rem;
-  color: #888;
+  color: var(--text-muted);
   margin-top: 0.1rem;
 }
 
 .alternative-explanation {
   font-size: 0.9rem;
-  color: #666;
+  color: var(--text-secondary);
   margin-top: 0.3rem;
   line-height: 1.6;
 }
@@ -769,7 +769,7 @@ onUnmounted(() => {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   gap: 0.5rem;
-  background: white;
+  background: var(--bg-secondary);
   border-radius: 16px;
   padding: 1.25rem;
 }
@@ -779,12 +779,12 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #f9fafb;
-  border: 2px solid #e5e7eb;
+  background: var(--bg-tertiary);
+  border: 2px solid var(--border-color);
   border-radius: 10px;
   font-size: 1.2rem;
   font-weight: 600;
-  color: #333;
+  color: var(--text-primary);
   cursor: pointer;
   transition: all 0.25s;
 }
@@ -796,9 +796,9 @@ onUnmounted(() => {
 }
 
 .char-btn.selected {
-  background: #e5e7eb;
-  color: #9ca3af;
-  border-color: #d1d5db;
+  background: var(--border-color);
+  color: var(--text-muted);
+  border-color: var(--border-hover);
   cursor: not-allowed;
 }
 
@@ -839,16 +839,16 @@ onUnmounted(() => {
 }
 
 .btn-clear {
-  background: #f3f4f6;
-  color: #666;
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
 }
 
 .btn-clear:hover:not(:disabled) {
-  background: #e5e7eb;
+  background: var(--border-color);
 }
 
 .btn-submit {
-  background: linear-gradient(135deg, #667eea, #764ba2);
+  background: linear-gradient(135deg, #667eea, var(--accent-color));
   color: white;
 }
 
@@ -867,7 +867,7 @@ onUnmounted(() => {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #667eea, #764ba2);
+  background: linear-gradient(135deg, #667eea, var(--accent-color));
   color: white;
 }
 
@@ -877,8 +877,8 @@ onUnmounted(() => {
 }
 
 .btn-secondary {
-  background: #f3f4f6;
-  color: #666;
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
 }
 
 .modal-overlay {
@@ -896,7 +896,7 @@ onUnmounted(() => {
 }
 
 .modal {
-  background: white;
+  background: var(--bg-secondary);
   border-radius: 20px;
   padding: 2rem;
   max-width: 420px;
@@ -906,7 +906,7 @@ onUnmounted(() => {
 
 .modal h2 {
   font-size: 1.8rem;
-  color: #333;
+  color: var(--text-primary);
   margin-bottom: 1rem;
   text-align: center;
   letter-spacing: 0.1em;
@@ -915,11 +915,12 @@ onUnmounted(() => {
 .detail-row {
   margin-bottom: 0.8rem;
   line-height: 1.7;
+  color: var(--text-primary);
 }
 
 .detail-label {
   font-weight: 600;
-  color: #764ba2;
+  color: var(--accent-color);
 }
 
 .modal-actions {
@@ -942,13 +943,13 @@ onUnmounted(() => {
 }
 
 .game-over-card {
-  background: white;
+  background: var(--bg-secondary);
   border-radius: 24px;
   padding: 2.5rem 2rem;
   text-align: center;
   width: 100%;
   max-width: 450px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 20px 60px var(--shadow-lg);
   animation: scaleIn 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
@@ -960,9 +961,9 @@ onUnmounted(() => {
 
 .game-over-title {
   font-size: 2rem;
-  color: #333;
+  color: var(--text-primary);
   margin-bottom: 1.5rem;
-  background: linear-gradient(135deg, #667eea, #764ba2);
+  background: linear-gradient(135deg, #667eea, var(--accent-color));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -988,14 +989,14 @@ onUnmounted(() => {
 }
 
 .stat-label {
-  color: #666;
+  color: var(--text-secondary);
   font-size: 0.95rem;
 }
 
 .stat-value {
   font-size: 1.1rem;
   font-weight: 700;
-  color: #333;
+  color: var(--text-primary);
 }
 
 .stat-value.score {
@@ -1031,5 +1032,33 @@ onUnmounted(() => {
   .game-title {
     font-size: 1.1rem;
   }
+}
+
+:global(.dark) .score-badge {
+  background: linear-gradient(135deg, rgba(255, 193, 7, 0.25), rgba(255, 152, 0, 0.25));
+}
+
+:global(.dark) .level-badge {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.25), rgba(118, 75, 162, 0.25));
+}
+
+:global(.dark) .streak-badge {
+  background: linear-gradient(135deg, rgba(235, 51, 73, 0.25), rgba(244, 92, 67, 0.25));
+}
+
+:global(.dark) .hint-text {
+  background: linear-gradient(135deg, rgba(255, 193, 7, 0.2), rgba(255, 152, 0, 0.2));
+}
+
+:global(.dark) .alternative-answer {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(5, 150, 105, 0.2));
+}
+
+:global(.dark) .char-btn:hover:not(:disabled):not(.selected) {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+}
+
+:global(.dark) .game-over-stats {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
 }
 </style>

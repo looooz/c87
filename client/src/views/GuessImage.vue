@@ -487,7 +487,7 @@ onUnmounted(() => {
   justify-content: space-between;
   align-items: center;
   padding: 1rem 1.5rem;
-  background: white;
+  background: var(--bg-secondary);
   border-radius: 16px;
   margin-bottom: 1.5rem;
   flex-wrap: wrap;
@@ -548,7 +548,7 @@ onUnmounted(() => {
 .btn-icon {
   padding: 0.4rem 0.8rem;
   border: none;
-  background: #f3f4f6;
+  background: var(--bg-tertiary);
   border-radius: 8px;
   cursor: pointer;
   font-size: 0.9rem;
@@ -556,20 +556,20 @@ onUnmounted(() => {
 }
 
 .btn-icon:hover {
-  background: #e5e7eb;
+  background: var(--border-color);
   transform: translateY(-1px);
 }
 
 .loading-wrap {
   text-align: center;
   padding: 4rem 2rem;
-  color: #999;
+  color: var(--text-muted);
 }
 
 .loading-spinner {
   width: 40px;
   height: 40px;
-  border: 3px solid #e5e7eb;
+  border: 3px solid var(--border-color);
   border-top-color: #f093fb;
   border-radius: 50%;
   animation: spin 1s linear infinite;
@@ -587,7 +587,7 @@ onUnmounted(() => {
 }
 
 .emoji-card {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #667eea 0%, var(--accent-color) 100%);
   border-radius: 20px;
   padding: 2rem 1.5rem;
   text-align: center;
@@ -674,7 +674,7 @@ onUnmounted(() => {
 }
 
 .answer-area {
-  background: white;
+  background: var(--bg-secondary);
   border-radius: 16px;
   padding: 1.5rem;
   text-align: center;
@@ -694,11 +694,11 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #f3f4f6;
+  background: var(--bg-tertiary);
   border-radius: 12px;
   font-size: 1.5rem;
   font-weight: 600;
-  color: #333;
+  color: var(--text-primary);
   cursor: pointer;
   transition: all 0.3s;
   border: 2px solid transparent;
@@ -715,7 +715,7 @@ onUnmounted(() => {
 }
 
 .answer-slot.filled {
-  background: linear-gradient(135deg, #667eea, #764ba2);
+  background: linear-gradient(135deg, #667eea, var(--accent-color));
   color: white;
   transform: scale(1.05);
 }
@@ -740,7 +740,7 @@ onUnmounted(() => {
 }
 
 .slot-placeholder {
-  color: #bbb;
+  color: var(--text-muted);
   font-size: 1rem;
 }
 
@@ -789,9 +789,9 @@ onUnmounted(() => {
   margin-top: 0.75rem;
   font-size: 1.4rem;
   font-weight: 700;
-  color: #333;
+  color: var(--text-primary);
   letter-spacing: 0.15em;
-  background: linear-gradient(135deg, #667eea, #764ba2);
+  background: linear-gradient(135deg, #667eea, var(--accent-color));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -800,16 +800,16 @@ onUnmounted(() => {
 .correct-pinyin {
   margin-top: 0.25rem;
   font-size: 0.9rem;
-  color: #888;
+  color: var(--text-muted);
 }
 
 .correct-explanation {
   margin-top: 0.5rem;
   font-size: 0.9rem;
-  color: #666;
+  color: var(--text-secondary);
   line-height: 1.6;
   padding: 0.75rem;
-  background: #f9fafb;
+  background: var(--bg-tertiary);
   border-radius: 8px;
 }
 
@@ -817,7 +817,7 @@ onUnmounted(() => {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   gap: 0.5rem;
-  background: white;
+  background: var(--bg-secondary);
   border-radius: 16px;
   padding: 1.25rem;
 }
@@ -827,12 +827,12 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #f9fafb;
-  border: 2px solid #e5e7eb;
+  background: var(--bg-tertiary);
+  border: 2px solid var(--border-color);
   border-radius: 10px;
   font-size: 1.2rem;
   font-weight: 600;
-  color: #333;
+  color: var(--text-primary);
   cursor: pointer;
   transition: all 0.25s;
 }
@@ -844,9 +844,9 @@ onUnmounted(() => {
 }
 
 .char-btn.selected {
-  background: #e5e7eb;
-  color: #9ca3af;
-  border-color: #d1d5db;
+  background: var(--border-color);
+  color: var(--text-muted);
+  border-color: var(--border-hover);
   cursor: not-allowed;
 }
 
@@ -887,12 +887,12 @@ onUnmounted(() => {
 }
 
 .btn-clear {
-  background: #f3f4f6;
-  color: #666;
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
 }
 
 .btn-clear:hover:not(:disabled) {
-  background: #e5e7eb;
+  background: var(--border-color);
 }
 
 .hint-text {
@@ -939,8 +939,12 @@ onUnmounted(() => {
 }
 
 .btn-secondary {
-  background: #f3f4f6;
-  color: #666;
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--border-color);
 }
 
 .game-over-wrap {
@@ -951,13 +955,13 @@ onUnmounted(() => {
 }
 
 .game-over-card {
-  background: white;
+  background: var(--bg-secondary);
   border-radius: 24px;
   padding: 2.5rem 2rem;
   text-align: center;
   width: 100%;
   max-width: 450px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 20px 60px var(--shadow-lg);
   animation: scaleIn 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
@@ -969,7 +973,7 @@ onUnmounted(() => {
 
 .game-over-title {
   font-size: 2rem;
-  color: #333;
+  color: var(--text-primary);
   margin-bottom: 1.5rem;
   background: linear-gradient(135deg, #f093fb, #f5576c);
   -webkit-background-clip: text;
@@ -997,14 +1001,14 @@ onUnmounted(() => {
 }
 
 .stat-label {
-  color: #666;
+  color: var(--text-secondary);
   font-size: 0.95rem;
 }
 
 .stat-value {
   font-size: 1.1rem;
   font-weight: 700;
-  color: #333;
+  color: var(--text-primary);
 }
 
 .stat-value.score {
@@ -1025,6 +1029,26 @@ onUnmounted(() => {
 @keyframes scaleIn {
   from { opacity: 0; transform: scale(0.8); }
   to { opacity: 1; transform: scale(1); }
+}
+
+.dark .score-badge {
+  background: linear-gradient(135deg, rgba(255, 193, 7, 0.25), rgba(255, 152, 0, 0.25));
+}
+
+.dark .level-badge {
+  background: linear-gradient(135deg, rgba(240, 147, 251, 0.25), rgba(245, 87, 108, 0.25));
+}
+
+.dark .streak-badge {
+  background: linear-gradient(135deg, rgba(235, 51, 73, 0.25), rgba(244, 92, 67, 0.25));
+}
+
+.dark .char-btn:hover:not(:disabled):not(.selected) {
+  background: linear-gradient(135deg, rgba(240, 147, 251, 0.2), rgba(245, 87, 108, 0.2));
+}
+
+.dark .game-over-stats {
+  background: linear-gradient(135deg, rgba(240, 147, 251, 0.1), rgba(245, 87, 108, 0.1));
 }
 
 @media (max-width: 480px) {

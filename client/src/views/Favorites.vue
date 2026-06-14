@@ -137,13 +137,13 @@ onMounted(() => {
 }
 
 .page-header h2 {
-  color: #333;
+  color: var(--text-primary);
 }
 
 .loading, .empty {
   text-align: center;
   padding: 3rem;
-  color: #999;
+  color: var(--text-muted);
 }
 
 .empty-icon {
@@ -159,18 +159,19 @@ onMounted(() => {
 }
 
 .fav-card {
-  background: white;
+  background: var(--bg-secondary);
   border-radius: 12px;
   padding: 1.2rem;
   cursor: pointer;
   transition: all 0.3s;
-  border: 1px solid rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--border-color);
   border-left: 4px solid #eb3349;
+  box-shadow: var(--shadow-sm);
 }
 
 .fav-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 8px 25px rgba(235, 51, 73, 0.12);
+  box-shadow: var(--shadow-md);
 }
 
 .fav-main {
@@ -183,16 +184,16 @@ onMounted(() => {
 .fav-text {
   font-size: 1.3rem;
   font-weight: 700;
-  color: #333;
+  color: var(--text-primary);
 }
 
 .fav-pinyin {
   font-size: 0.8rem;
-  color: #999;
+  color: var(--text-muted);
 }
 
 .fav-explanation {
-  color: #666;
+  color: var(--text-secondary);
   font-size: 0.9rem;
   line-height: 1.6;
   margin-bottom: 0.5rem;
@@ -206,7 +207,7 @@ onMounted(() => {
 
 .fav-source {
   font-size: 0.8rem;
-  color: #aaa;
+  color: var(--text-muted);
 }
 
 .remove-btn {
@@ -234,17 +235,18 @@ onMounted(() => {
 }
 
 .page-info {
-  color: #666;
+  color: var(--text-secondary);
   font-size: 0.95rem;
 }
 
 .detail-row {
   margin-bottom: 0.8rem;
   line-height: 1.7;
+  color: var(--text-primary);
 }
 
 .detail-label {
   font-weight: 600;
-  color: #764ba2;
+  color: var(--accent-color);
 }
 </style>

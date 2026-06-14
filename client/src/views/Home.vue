@@ -199,9 +199,13 @@ onMounted(() => {
   padding: 3rem 2rem;
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, rgba(102, 126, 234, 0.15), rgba(118, 75, 162, 0.15));
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.12), rgba(118, 75, 162, 0.12));
   border-radius: 20px;
   margin-bottom: 2rem;
+}
+
+.dark .hero {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
 }
 
 .hero-decoration {
@@ -216,9 +220,13 @@ onMounted(() => {
 
 .deco-char {
   position: absolute;
-  color: rgba(118, 75, 162, 0.1);
+  color: rgba(118, 75, 162, 0.15);
   font-weight: 700;
   animation: float 6s ease-in-out infinite;
+}
+
+.dark .deco-char {
+  color: rgba(167, 139, 250, 0.2);
 }
 
 @keyframes float {
@@ -238,13 +246,13 @@ onMounted(() => {
 
 .hero-subtitle {
   font-size: 1.3rem;
-  color: #764ba2;
+  color: var(--accent-color);
   margin-bottom: 1rem;
   font-weight: 500;
 }
 
 .hero-desc {
-  color: #666;
+  color: var(--text-secondary);
   font-size: 1rem;
   line-height: 1.8;
   max-width: 500px;
@@ -260,7 +268,7 @@ onMounted(() => {
 
 .mode-card {
   display: block;
-  background: white;
+  background: var(--bg-secondary);
   border-radius: 16px;
   padding: 2rem;
   text-decoration: none;
@@ -269,6 +277,7 @@ onMounted(() => {
   position: relative;
   overflow: hidden;
   border: 2px solid transparent;
+  box-shadow: var(--shadow-sm);
 }
 
 .mode-card::before {
@@ -295,7 +304,7 @@ onMounted(() => {
 
 .mode-card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 20px 60px rgba(118, 75, 162, 0.25);
+  box-shadow: var(--shadow-lg);
 }
 
 .mode-card.classic:hover {
@@ -323,6 +332,10 @@ onMounted(() => {
   color: #f093fb;
 }
 
+.dark .mode-card.picture .mode-tag {
+  background: linear-gradient(135deg, rgba(240, 147, 251, 0.25), rgba(245, 87, 108, 0.25));
+}
+
 .mode-icon {
   font-size: 3rem;
   margin-bottom: 1rem;
@@ -330,12 +343,12 @@ onMounted(() => {
 
 .mode-card h2 {
   font-size: 1.5rem;
-  color: #333;
+  color: var(--text-primary);
   margin-bottom: 0.75rem;
 }
 
 .mode-card p {
-  color: #666;
+  color: var(--text-secondary);
   line-height: 1.7;
   margin-bottom: 1rem;
 }
@@ -353,9 +366,17 @@ onMounted(() => {
   color: #764ba2;
 }
 
+.dark .mode-card.classic .mode-tag {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.25), rgba(118, 75, 162, 0.25));
+}
+
 .mode-card.timed .mode-tag {
   background: linear-gradient(135deg, rgba(235, 51, 73, 0.15), rgba(244, 92, 67, 0.15));
   color: #eb3349;
+}
+
+.dark .mode-card.timed .mode-tag {
+  background: linear-gradient(135deg, rgba(235, 51, 73, 0.25), rgba(244, 92, 67, 0.25));
 }
 
 .mode-card.guess .mode-tag {
@@ -363,14 +384,19 @@ onMounted(() => {
   color: #11998e;
 }
 
+.dark .mode-card.guess .mode-tag {
+  background: linear-gradient(135deg, rgba(17, 153, 142, 0.25), rgba(56, 239, 125, 0.25));
+}
+
 .stats-section {
-  background: white;
+  background: var(--bg-secondary);
   border-radius: 16px;
   padding: 2rem;
+  box-shadow: var(--shadow-sm);
 }
 
 .stats-title {
-  color: #333;
+  color: var(--text-primary);
   margin-bottom: 1.5rem;
   font-size: 1.2rem;
 }
@@ -403,7 +429,7 @@ onMounted(() => {
 }
 
 .stat-label {
-  color: #888;
+  color: var(--text-secondary);
   font-size: 0.9rem;
   margin-top: 0.3rem;
 }
@@ -417,12 +443,12 @@ onMounted(() => {
 
 .tab-btn {
   padding: 0.75rem 2rem;
-  border: 2px solid #e5e7eb;
-  background: #f9fafb;
+  border: 2px solid var(--border-color);
+  background: var(--bg-tertiary);
   border-radius: 12px;
   font-size: 1rem;
   font-weight: 600;
-  color: #6b7280;
+  color: var(--text-secondary);
   cursor: pointer;
   transition: all 0.3s ease;
   position: relative;
@@ -436,16 +462,20 @@ onMounted(() => {
   left: -100%;
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
   transition: left 0.5s ease;
+}
+
+.dark .tab-btn::before {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
 }
 
 .tab-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-  border-color: #d1d5db;
-  background: #f3f4f6;
-  color: #374151;
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-hover);
+  background: var(--card-bg-hover);
+  color: var(--text-primary);
 }
 
 .tab-btn:hover::before {
@@ -493,11 +523,11 @@ onMounted(() => {
 .recent-section {
   margin-top: 2rem;
   padding-top: 1.5rem;
-  border-top: 1px dashed #e5e7eb;
+  border-top: 1px dashed var(--border-color);
 }
 
 .recent-title {
-  color: #333;
+  color: var(--text-primary);
   font-size: 1.1rem;
   margin-bottom: 1rem;
 }
@@ -513,14 +543,18 @@ onMounted(() => {
   justify-content: space-between;
   align-items: center;
   padding: 1rem;
-  background: linear-gradient(135deg, rgba(17, 153, 142, 0.05), rgba(56, 239, 125, 0.05));
+  background: linear-gradient(135deg, rgba(17, 153, 142, 0.08), rgba(56, 239, 125, 0.08));
   border-radius: 12px;
   transition: all 0.3s;
 }
 
+.dark .recent-item {
+  background: linear-gradient(135deg, rgba(17, 153, 142, 0.15), rgba(56, 239, 125, 0.15));
+}
+
 .recent-item:hover {
   transform: translateX(4px);
-  box-shadow: 0 4px 15px rgba(17, 153, 142, 0.15);
+  box-shadow: var(--shadow-md);
 }
 
 .recent-left {
@@ -540,12 +574,12 @@ onMounted(() => {
 
 .recent-detail {
   font-size: 0.85rem;
-  color: #888;
+  color: var(--text-secondary);
 }
 
 .recent-time {
   font-size: 0.85rem;
-  color: #999;
+  color: var(--text-muted);
 }
 
 .view-more {

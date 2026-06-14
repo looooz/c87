@@ -124,11 +124,11 @@ onMounted(() => {
 }
 
 .page-header h2 {
-  color: #333;
+  color: var(--text-primary);
 }
 
 .page-desc {
-  color: #888;
+  color: var(--text-secondary);
   margin-top: 0.5rem;
   font-size: 0.95rem;
 }
@@ -136,7 +136,7 @@ onMounted(() => {
 .loading, .empty {
   text-align: center;
   padding: 3rem;
-  color: #999;
+  color: var(--text-muted);
 }
 
 .empty-icon {
@@ -151,7 +151,7 @@ onMounted(() => {
 }
 
 .mistake-card {
-  background: white;
+  background: var(--bg-secondary);
   border-radius: 12px;
   padding: 1.2rem;
   display: flex;
@@ -160,11 +160,12 @@ onMounted(() => {
   gap: 1rem;
   transition: all 0.3s;
   border-left: 4px solid #f45c43;
+  box-shadow: var(--shadow-sm);
 }
 
 .mistake-card:hover {
   transform: translateX(5px);
-  box-shadow: 0 4px 15px rgba(244, 92, 67, 0.12);
+  box-shadow: var(--shadow-md);
 }
 
 .mistake-content {
@@ -176,13 +177,13 @@ onMounted(() => {
 }
 
 .mistake-label {
-  color: #888;
+  color: var(--text-secondary);
   font-size: 0.85rem;
 }
 
 .mistake-text {
   font-weight: 600;
-  color: #333;
+  color: var(--text-primary);
   font-size: 1.05rem;
 }
 
@@ -201,9 +202,13 @@ onMounted(() => {
   vertical-align: middle;
 }
 
+.dark .expected-char {
+  background: linear-gradient(135deg, rgba(235, 51, 73, 0.25), rgba(244, 92, 67, 0.25));
+}
+
 .mistake-date {
   font-size: 0.8rem;
-  color: #bbb;
+  color: var(--text-muted);
   margin-top: 0.3rem;
 }
 
@@ -229,7 +234,7 @@ onMounted(() => {
 }
 
 .page-info {
-  color: #666;
+  color: var(--text-secondary);
   font-size: 0.95rem;
 }
 </style>

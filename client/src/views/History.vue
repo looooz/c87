@@ -156,7 +156,7 @@ onMounted(() => {
 }
 
 .page-header h2 {
-  color: #333;
+  color: var(--text-primary);
 }
 
 .stats-summary {
@@ -167,11 +167,12 @@ onMounted(() => {
 }
 
 .summary-card {
-  background: white;
+  background: var(--bg-secondary);
   border-radius: 12px;
   padding: 1.2rem;
   text-align: center;
   transition: transform 0.3s;
+  box-shadow: var(--shadow-sm);
 }
 
 .summary-card:hover {
@@ -188,7 +189,7 @@ onMounted(() => {
 }
 
 .summary-label {
-  color: #888;
+  color: var(--text-secondary);
   font-size: 0.9rem;
   margin-top: 0.3rem;
 }
@@ -196,7 +197,7 @@ onMounted(() => {
 .loading, .empty {
   text-align: center;
   padding: 3rem;
-  color: #999;
+  color: var(--text-muted);
 }
 
 .empty-icon {
@@ -211,16 +212,17 @@ onMounted(() => {
 }
 
 .history-card {
-  background: white;
+  background: var(--bg-secondary);
   border-radius: 12px;
   padding: 1.2rem 1.5rem;
   transition: all 0.3s;
   border-left: 4px solid #667eea;
+  box-shadow: var(--shadow-sm);
 }
 
 .history-card:hover {
   transform: translateX(5px);
-  box-shadow: 0 4px 15px rgba(118, 75, 162, 0.12);
+  box-shadow: var(--shadow-md);
 }
 
 .history-top {
@@ -249,14 +251,26 @@ onMounted(() => {
   color: #11998e;
 }
 
+.dark .badge-win {
+  background: linear-gradient(135deg, rgba(17, 153, 142, 0.25), rgba(56, 239, 125, 0.25));
+}
+
 .badge-lose {
   background: linear-gradient(135deg, rgba(235, 51, 73, 0.15), rgba(244, 92, 67, 0.15));
   color: #eb3349;
 }
 
+.dark .badge-lose {
+  background: linear-gradient(135deg, rgba(235, 51, 73, 0.25), rgba(244, 92, 67, 0.25));
+}
+
 .badge-draw {
   background: linear-gradient(135deg, rgba(102, 126, 234, 0.15), rgba(118, 75, 162, 0.15));
   color: #667eea;
+}
+
+.dark .badge-draw {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.25), rgba(118, 75, 162, 0.25));
 }
 
 .mode-badge {
@@ -271,13 +285,21 @@ onMounted(() => {
   color: #667eea;
 }
 
+.dark .mode-classic {
+  background: rgba(102, 126, 234, 0.2);
+}
+
 .mode-timed {
   background: rgba(235, 51, 73, 0.1);
   color: #eb3349;
 }
 
+.dark .mode-timed {
+  background: rgba(235, 51, 73, 0.2);
+}
+
 .history-date {
-  color: #aaa;
+  color: var(--text-muted);
   font-size: 0.85rem;
 }
 
@@ -295,12 +317,12 @@ onMounted(() => {
 .stat-num {
   font-size: 1.1rem;
   font-weight: 600;
-  color: #555;
+  color: var(--text-secondary);
 }
 
 .stat-text {
   font-size: 0.85rem;
-  color: #aaa;
+  color: var(--text-muted);
 }
 
 .pagination {
@@ -312,7 +334,7 @@ onMounted(() => {
 }
 
 .page-info {
-  color: #666;
+  color: var(--text-secondary);
   font-size: 0.95rem;
 }
 </style>

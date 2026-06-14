@@ -381,7 +381,7 @@ onUnmounted(() => {
   flex-wrap: wrap;
   gap: 1rem;
   margin-bottom: 1.5rem;
-  background: white;
+  background: var(--bg-secondary);
   border-radius: 12px;
   padding: 1rem 1.5rem;
 }
@@ -401,7 +401,7 @@ onUnmounted(() => {
 }
 
 .badge-classic {
-  background: linear-gradient(135deg, #667eea, #764ba2);
+  background: linear-gradient(135deg, #667eea, var(--accent-color));
   color: white;
 }
 
@@ -411,7 +411,7 @@ onUnmounted(() => {
 }
 
 .info-item {
-  color: #666;
+  color: var(--text-secondary);
   font-size: 0.9rem;
 }
 
@@ -427,11 +427,11 @@ onUnmounted(() => {
   gap: 0.4rem;
   cursor: pointer;
   font-size: 0.9rem;
-  color: #555;
+  color: var(--text-secondary);
 }
 
 .pinyin-toggle input {
-  accent-color: #764ba2;
+  accent-color: var(--accent-color);
   width: 16px;
   height: 16px;
 }
@@ -456,7 +456,7 @@ onUnmounted(() => {
 }
 
 .chain-container {
-  background: white;
+  background: var(--bg-secondary);
   border-radius: 16px;
   padding: 1.5rem;
   margin-bottom: 1.5rem;
@@ -493,7 +493,7 @@ onUnmounted(() => {
 
 .chain-idiom:hover {
   transform: translateX(5px);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 8px var(--shadow-sm);
 }
 
 .chain-idiom.is-ai {
@@ -542,13 +542,13 @@ onUnmounted(() => {
 .idiom-text {
   font-size: 1.2rem;
   font-weight: 600;
-  color: #333;
+  color: var(--text-primary);
   letter-spacing: 0.1em;
 }
 
 .idiom-pinyin {
   font-size: 0.8rem;
-  color: #999;
+  color: var(--text-muted);
 }
 
 .chain-arrow {
@@ -556,7 +556,7 @@ onUnmounted(() => {
   align-items: center;
   gap: 0.5rem;
   padding: 1rem 1.2rem;
-  color: #764ba2;
+  color: var(--accent-color);
   font-weight: 500;
 }
 
@@ -572,11 +572,11 @@ onUnmounted(() => {
 
 .arrow-hint {
   font-size: 0.95rem;
-  color: #666;
+  color: var(--text-secondary);
 }
 
 .input-area {
-  background: white;
+  background: var(--bg-secondary);
   border-radius: 16px;
   padding: 1.5rem;
 }
@@ -590,17 +590,19 @@ onUnmounted(() => {
 .game-input {
   flex: 1;
   padding: 0.9rem 1.2rem;
-  border: 2px solid #e0e0e0;
+  border: 2px solid var(--border-color);
   border-radius: 10px;
   font-size: 1.1rem;
   transition: border-color 0.3s;
   letter-spacing: 0.05em;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
 }
 
 .game-input:focus {
   outline: none;
-  border-color: #764ba2;
-  box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.15);
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px var(--shadow-lg);
 }
 
 .action-row {
@@ -646,7 +648,7 @@ onUnmounted(() => {
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
+  background: var(--modal-overlay);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -660,7 +662,7 @@ onUnmounted(() => {
 }
 
 .game-over-modal {
-  background: white;
+  background: var(--bg-secondary);
   border-radius: 20px;
   padding: 2.5rem;
   max-width: 420px;
@@ -681,12 +683,12 @@ onUnmounted(() => {
 
 .game-over-modal h2 {
   font-size: 1.8rem;
-  color: #333;
+  color: var(--text-primary);
   margin-bottom: 0.5rem;
 }
 
 .result-reason {
-  color: #666;
+  color: var(--text-secondary);
   margin-bottom: 1.5rem;
   font-size: 0.95rem;
 }
@@ -707,7 +709,7 @@ onUnmounted(() => {
 .result-stat-value {
   font-size: 1.5rem;
   font-weight: 700;
-  background: linear-gradient(135deg, #667eea, #764ba2);
+  background: linear-gradient(135deg, #667eea, var(--accent-color));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -715,7 +717,7 @@ onUnmounted(() => {
 
 .result-stat-label {
   font-size: 0.8rem;
-  color: #999;
+  color: var(--text-muted);
   margin-top: 0.2rem;
 }
 
@@ -728,10 +730,31 @@ onUnmounted(() => {
 .detail-row {
   margin-bottom: 0.8rem;
   line-height: 1.7;
+  color: var(--text-primary);
 }
 
 .detail-label {
   font-weight: 600;
-  color: #764ba2;
+  color: var(--accent-color);
+}
+
+:global(.dark) .chain-idiom.is-ai {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+}
+
+:global(.dark) .chain-idiom.is-player {
+  background: linear-gradient(135deg, rgba(17, 153, 142, 0.2), rgba(56, 239, 125, 0.2));
+}
+
+:global(.dark) .is-ai .idiom-label {
+  background: rgba(102, 126, 234, 0.35);
+}
+
+:global(.dark) .is-player .idiom-label {
+  background: rgba(17, 153, 142, 0.35);
+}
+
+:global(.dark) .error-msg {
+  background: rgba(235, 51, 73, 0.18);
 }
 </style>
